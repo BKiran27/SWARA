@@ -18,8 +18,6 @@ pub(crate) enum Kind {
     Downloads,
     /// An equalizer profile, by its stored name.
     EqualizerProfile(SharedString),
-    /// A web page that opens in the browser, by its address.
-    Website(SharedString),
     /// A comment the listener wrote, which goes for everyone.
     Comment,
 }
@@ -32,7 +30,6 @@ impl Kind {
             Self::Soloist => t!("confirm-remove-soloist-title"),
             Self::Downloads => t!("confirm-remove-downloads-title"),
             Self::EqualizerProfile(_) => t!("equalizer-delete"),
-            Self::Website(_) => t!("confirm-open-website-title"),
             Self::Comment => t!("confirm-delete-comment-title"),
         }
     }
@@ -47,14 +44,8 @@ impl Kind {
                 let name = equalizer_profile_label(name);
                 t!("confirm-delete-named", name = &name)
             }
-            Self::Website(ref url) => t!("confirm-open-website", url = url.as_ref()),
             Self::Comment => t!("confirm-delete-comment"),
         }
-    }
-
-    /// Whether the action destroys something, which paints its button red.
-    fn destructive(&self) -> bool {
-        !matches!(self, Self::Website(_))
     }
 
     fn action(&self) -> gpui::SharedString {
@@ -65,7 +56,6 @@ impl Kind {
             Self::DeleteTrackFiles(_) | Self::EqualizerProfile(_) | Self::Comment => {
                 t!("common-delete")
             }
-            Self::Website(_) => t!("confirm-continue"),
         }
     }
 }
@@ -109,13 +99,6 @@ impl Confirm {
             });
             cx.notify();
         });
-    }
-
-    /// Asks before opening `url` in the browser, so a click never leaves the app unannounced.
-    pub fn website(url: impl Into<SharedString>, cx: &mut App) {
-        let url = url.into();
-        let open = url.clone();
-        Self::ask(Kind::Website(url), move |cx| cx.open_url(&open), cx);
     }
 
     pub fn delete_track_files(ids: Vec<TrackId>, cx: &mut App) {
@@ -208,7 +191,6 @@ impl Render for Confirm {
         let title = pending.kind.title();
         let detail = pending.kind.detail();
         let action = pending.kind.action();
-        let destructive = pending.kind.destructive();
 
         Modal::new("confirm-remove", title)
             .focus(self.focus.handle())
@@ -221,10 +203,7 @@ impl Render for Confirm {
             )
             .action(
                 Button::new("apply-confirm")
-                    .map(|button| match destructive {
-                        true => button.destructive(),
-                        false => button.primary(),
-                    })
+                    .destructive()
                     .label(action)
                     .on_click(cx.listener(|this, _, window, cx| this.apply(window, cx))),
             )
