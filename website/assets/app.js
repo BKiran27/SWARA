@@ -249,17 +249,13 @@
   }
 
   async function hydrateDownloadsPage(root, releases, selected) {
-    let checksums = {};
+    const checksums = {};
+    (selected.assets || []).forEach((a) => {
+      if (a.digest && typeof a.digest === 'string' && a.digest.startsWith('sha256:')) {
+        checksums[a.name] = a.digest.slice('sha256:'.length);
+      }
+    });
     const sumAsset = (selected.assets || []).find((a) => a.name === 'SHA256SUMS');
-    if (sumAsset) {
-      try {
-        const text = await (await fetch(sumAsset.browser_download_url)).text();
-        text.split(/\r?\n/).forEach((line) => {
-          const m = line.trim().match(/^([a-fA-F0-9]{64})\s+\*?(.+)$/);
-          if (m) checksums[m[2].trim()] = m[1];
-        });
-      } catch (_) {}
-    }
 
     const activeOs = detectOS();
     const classifiedAll = (selected.assets || [])
@@ -293,7 +289,7 @@
                 </div>
                 <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
                   <a class="btn btn-primary" href="${asset.browser_download_url}" style="flex:1;">Download (${formatBytes(asset.size)})</a>
-                  ${sha ? `<button class="btn btn-ghost btn-sm" type="button" data-copy="${sha}" title="Copy SHA-256">Copy SHA-256</button>` : ''}
+                  ${sha ? `<button class="btn btn-ghost btn-sm" type="button" data-copy="${sha}" title="${sha}">Copy SHA-256</button>` : (sumAsset ? `<a class="btn btn-ghost btn-sm" href="${sumAsset.browser_download_url}">SHA256SUMS</a>` : '')}
                 </div>
               </div>
             `;
