@@ -547,7 +547,7 @@ settings-team-others = { $count ->
 }
 # Under the team, a link to the page about how the project uses AI tools.
 settings-ai = Learn how we use AI in development
-settings-notice = Copyright © 2026 Basavakiran (BKiran27) & SWARA Contributors. Free software licensed under GNU GPL-3.0-or-later; includes upstream GPL-3.0-or-later components (Copyright © 2026 Sonora Contributors). Provided with no warranty.
+settings-notice = Copyright © 2026 Basavakiran (BKiran27). Free software licensed under GNU GPL-3.0-or-later (upstream components Copyright © 2026 Sonora Contributors). Provided with no warranty.
 
 # themes
 theme-system = System

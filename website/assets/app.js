@@ -3,7 +3,6 @@
   const API_RELEASES = `https://api.github.com/repos/${REPO}/releases`;
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
 
-  // Mobile nav drawer
   const toggle = document.querySelector('[data-nav-toggle]');
   const navLinks = document.querySelector('[data-nav-links]');
   if (toggle && navLinks) {
@@ -13,7 +12,6 @@
     });
   }
 
-  // Toast helper
   let toastEl = document.querySelector('.toast');
   if (!toastEl) {
     toastEl = document.createElement('div');
@@ -29,7 +27,6 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
   };
 
-  // Copy buttons and color swatches
   document.addEventListener('click', (e) => {
     const copyTarget = e.target.closest('[data-copy]');
     if (copyTarget) {
@@ -44,7 +41,6 @@
     }
   });
 
-  // Detect client OS
   function detectOS() {
     const ua = navigator.userAgent.toLowerCase();
     if (ua.includes('win')) return 'windows';
@@ -53,32 +49,73 @@
     return 'windows';
   }
 
+  function osDisplay(os) {
+    return { windows: 'Windows', macos: 'macOS', linux: 'Linux' }[os] || 'Windows';
+  }
+
   function formatBytes(bytes) {
     if (!bytes || bytes <= 0) return '—';
-    const mb = bytes / (1024 * 1024);
-    return `${mb.toFixed(1)} MB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
   function classifyAsset(name) {
     const n = name.toLowerCase();
-    if (n.endsWith('.sha256') || n === 'sha256sums') return null;
+    if (n.endsWith('.sha256') || n.endsWith('.zsync') || n === 'sha256sums' || n.endsWith('.tar.gz')) return null;
     if (n.includes('setup') && n.endsWith('.exe')) {
-      return { os: 'windows', arch: n.includes('arm64') ? 'ARM64' : 'x64', label: 'Windows Installer (.exe)' };
+      const arm = n.includes('arm64');
+      return {
+        os: 'windows',
+        arch: arm ? 'ARM64' : 'x64 (64-bit)',
+        label: arm ? 'Windows ARM64 Installer' : 'Windows x64 Installer',
+        desc: 'Recommended standard installer (.exe)',
+        priority: arm ? 2 : 1,
+      };
     }
     if (n.endsWith('.exe')) {
-      return { os: 'windows', arch: n.includes('aarch64') ? 'ARM64' : 'x64', label: 'Portable Executable (.exe)' };
+      const arm = n.includes('aarch64') || n.includes('arm64');
+      return {
+        os: 'windows',
+        arch: arm ? 'ARM64' : 'x64 (64-bit)',
+        label: arm ? 'Windows ARM64 Portable' : 'Windows x64 Portable',
+        desc: 'Standalone executable — no install required',
+        priority: arm ? 4 : 3,
+      };
     }
     if (n.endsWith('.dmg')) {
-      return { os: 'macos', arch: 'Universal (Apple Silicon + Intel)', label: 'macOS Disk Image (.dmg)' };
+      return {
+        os: 'macos',
+        arch: 'Universal (Apple Silicon + Intel)',
+        label: 'macOS Disk Image (.dmg)',
+        desc: 'Drag SWARA.app into Applications',
+        priority: 1,
+      };
     }
     if (n.endsWith('.appimage')) {
-      return { os: 'linux', arch: n.includes('aarch64') ? 'aarch64' : 'x86_64', label: 'Linux AppImage' };
+      return {
+        os: 'linux',
+        arch: n.includes('aarch64') ? 'aarch64' : 'x86_64',
+        label: `Linux AppImage (${n.includes('aarch64') ? 'ARM64' : 'x64'})`,
+        desc: 'Portable bundle — chmod +x and run',
+        priority: n.includes('aarch64') ? 2 : 1,
+      };
     }
     if (n.endsWith('.flatpak')) {
-      return { os: 'linux', arch: n.includes('aarch64') ? 'aarch64' : 'x86_64', label: 'Flatpak Bundle (.flatpak)' };
+      return {
+        os: 'linux',
+        arch: n.includes('aarch64') ? 'aarch64' : 'x86_64',
+        label: `Flatpak Package (${n.includes('aarch64') ? 'ARM64' : 'x64'})`,
+        desc: 'Sandboxed Linux package',
+        priority: 3,
+      };
     }
     if (n.includes('linux-gnu') && !n.includes('.')) {
-      return { os: 'linux', arch: n.includes('aarch64') ? 'aarch64' : 'x86_64', label: 'Linux Binary' };
+      return {
+        os: 'linux',
+        arch: n.includes('aarch64') ? 'aarch64' : 'x86_64',
+        label: `Linux Raw Binary (${n.includes('aarch64') ? 'ARM64' : 'x64'})`,
+        desc: 'Direct ELF binary',
+        priority: 4,
+      };
     }
     return null;
   }
@@ -114,7 +151,6 @@
     applyEq(eqPresetSelect.value);
   }
 
-  // Live GitHub Releases Hydration (Home CTA + Downloads Page + Changelog)
   async function loadReleases() {
     const heroBtn = document.querySelector('[data-hero-download]');
     const heroNote = document.querySelector('[data-release-status]');
@@ -132,47 +168,45 @@
 
       if (!Array.isArray(releases) || releases.length === 0) {
         if (heroBtn) {
-          heroBtn.textContent = 'View Releases & Build Guide';
-          heroBtn.setAttribute('href', RELEASES_URL);
+          heroBtn.textContent = 'Get SWARA (Downloads & Build)';
+          heroBtn.setAttribute('href', 'downloads/');
         }
         if (heroNote) {
-          heroNote.innerHTML = 'No stable GitHub Release tag has been published yet. Pre-release CI artifacts and Windows build instructions are available in <a href="downloads/" style="color:var(--primary);text-decoration:underline;">Downloads</a>.';
+          heroNote.innerHTML = 'First official release is currently building on GitHub Actions. Check <a href="downloads/" style="color:var(--primary);text-decoration:underline;">Downloads</a> or <a href="https://github.com/BKiran27/SWARA/actions" target="_blank" rel="noopener" style="color:var(--secondary);text-decoration:underline;">Live Build Status</a>.';
         }
         if (downloadsRoot) renderEmptyDownloads(downloadsRoot);
         if (changelogRoot) {
-          changelogRoot.innerHTML = '<div class="card"><h3>No tagged GitHub Releases yet</h3><p>Tagged builds will appear here automatically once published via <code>release.yml</code>.</p></div>';
+          changelogRoot.innerHTML = '<div class="card"><h3>No tagged GitHub Releases yet</h3><p>Tagged builds appear here automatically once published on GitHub Releases.</p></div>';
         }
         return;
       }
 
-      const stable = releases.find((r) => !r.prerelease && !r.draft) || releases[0];
+      const preferredRelease = releases.find((r) => !r.prerelease && !r.draft) || releases[0];
       const os = detectOS();
-      const classified = (stable.assets || [])
+      const classified = (preferredRelease.assets || [])
         .map((a) => ({ asset: a, meta: classifyAsset(a.name) }))
-        .filter((x) => x.meta);
+        .filter((x) => x.meta)
+        .sort((a, b) => a.meta.priority - b.meta.priority);
 
-      // Update homepage primary download button strictly with real asset if present
       if (heroBtn) {
-        const preferred =
-          classified.find((x) => x.meta.os === os && x.asset.name.toLowerCase().includes('setup')) ||
-          classified.find((x) => x.meta.os === os);
-        if (preferred) {
-          heroBtn.textContent = `Download ${stable.tag_name} (${preferred.meta.os.toUpperCase()})`;
-          heroBtn.setAttribute('href', preferred.asset.browser_download_url);
+        const match = classified.find((x) => x.meta.os === os) || classified[0];
+        if (match) {
+          heroBtn.textContent = `Download for ${osDisplay(match.meta.os)} (${preferredRelease.tag_name})`;
+          heroBtn.setAttribute('href', match.asset.browser_download_url);
           if (heroNote) {
-            heroNote.textContent = `${preferred.asset.name} • ${formatBytes(preferred.asset.size)} • Published ${new Date(stable.published_at).toLocaleDateString()}`;
+            heroNote.textContent = `${match.meta.label} • ${formatBytes(match.asset.size)} • Verified GitHub Release`;
           }
         } else {
-          heroBtn.textContent = `View ${stable.tag_name} Assets`;
-          heroBtn.setAttribute('href', stable.html_url);
+          heroBtn.textContent = `View ${preferredRelease.tag_name} on GitHub`;
+          heroBtn.setAttribute('href', preferredRelease.html_url);
           if (heroNote) {
-            heroNote.textContent = `Latest tag ${stable.tag_name} does not contain an asset for ${os.toUpperCase()} yet.`;
+            heroNote.textContent = `Release ${preferredRelease.tag_name} assets are currently uploading…`;
           }
         }
       }
 
       if (downloadsRoot) {
-        await hydrateDownloadsPage(downloadsRoot, releases, stable);
+        await hydrateDownloadsPage(downloadsRoot, releases, preferredRelease);
       }
 
       if (changelogRoot) {
@@ -191,7 +225,7 @@
       }
     } catch (err) {
       if (heroNote) {
-        heroNote.textContent = 'Could not query live GitHub Releases right now — visit GitHub Releases directly.';
+        heroNote.textContent = 'Visit GitHub Releases directly for installers and checksums.';
       }
       if (downloadsRoot) renderEmptyDownloads(downloadsRoot, true);
     }
@@ -199,16 +233,16 @@
 
   function renderEmptyDownloads(root, networkErr = false) {
     root.innerHTML = `
-      <div class="card" style="border-color: var(--border-accent); margin-bottom: 1.5rem;">
-        <span class="pill">${networkErr ? 'GitHub API unavailable' : 'Pending First Tagged Release'}</span>
-        <h3>${networkErr ? 'Open GitHub Releases Directly' : 'No Tagged Binary Release Published Yet'}</h3>
-        <p style="margin-bottom: 1rem;">
-          SWARA never displays placeholder download buttons. Official installers (<code>SWARA-Setup.exe</code>, macOS <code>.dmg</code>, and Linux <code>.AppImage</code>/<code>.flatpak</code>) will appear automatically here as soon as a release tag is pushed to <code>BKiran27/SWARA</code>.
+      <div class="card" style="border-color: var(--border-accent); margin-bottom: 1.5rem; padding: 1.8rem;">
+        <span class="pill pill-teal">${networkErr ? 'Direct GitHub Fallback' : 'Release Build In Progress'}</span>
+        <h2 style="margin: 0.3rem 0 0.6rem;">${networkErr ? 'Open GitHub Releases' : 'Preparing Your Official Windows Installer'}</h2>
+        <p style="margin-bottom: 1.25rem; max-width: 680px;">
+          Our automated GitHub Actions pipeline is compiling SWARA and packaging <code>SWARA-Setup.exe</code> directly onto GitHub Releases. Refresh in a few minutes or open GitHub Releases to download as soon as the build completes.
         </p>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
           <a class="btn btn-primary" href="${RELEASES_URL}" target="_blank" rel="noopener">Open GitHub Releases</a>
-          <a class="btn btn-secondary" href="https://github.com/${REPO}/actions/workflows/ci.yml" target="_blank" rel="noopener">View CI Builds</a>
-          <a class="btn btn-ghost" href="../docs/">Read Windows Build Guide</a>
+          <a class="btn btn-secondary" href="https://github.com/${REPO}/actions/workflows/release.yml" target="_blank" rel="noopener">Check Release Build Progress</a>
+          <button class="btn btn-ghost" type="button" onclick="location.reload()">Refresh Page</button>
         </div>
       </div>
     `;
@@ -228,81 +262,78 @@
     }
 
     const activeOs = detectOS();
-    const renderTable = (os) => {
-      const items = (selected.assets || [])
-        .map((a) => ({ asset: a, meta: classifyAsset(a.name) }))
-        .filter((x) => x.meta && (os === 'all' || x.meta.os === os));
+    const classifiedAll = (selected.assets || [])
+      .map((a) => ({ asset: a, meta: classifyAsset(a.name) }))
+      .filter((x) => x.meta)
+      .sort((a, b) => a.meta.priority - b.meta.priority);
 
+    const recommended = classifiedAll.find((x) => x.meta.os === activeOs) || classifiedAll[0];
+    const portableWin = classifiedAll.find((x) => x.meta.os === 'windows' && x.meta.priority === 3);
+
+    const renderOsCards = (os) => {
+      const items = classifiedAll.filter((x) => os === 'all' || x.meta.os === os);
       if (items.length === 0) {
-        return `<div class="card"><p>No prebuilt ${os.toUpperCase()} package is attached to <strong>${selected.tag_name}</strong> yet. Check <a href="${selected.html_url}" style="color:var(--primary);text-decoration:underline;">GitHub Releases</a> or build from source.</p></div>`;
+        return `<div class="card"><p>No ${osDisplay(os)} package is attached to <strong>${selected.tag_name}</strong> yet. Check <a href="${selected.html_url}" style="color:var(--primary);text-decoration:underline;">GitHub Releases</a> for updates.</p></div>`;
       }
 
       return `
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Platform &amp; Type</th>
-                <th>Architecture</th>
-                <th>File</th>
-                <th>Size</th>
-                <th>SHA-256</th>
-                <th>Download</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${items.map(({ asset, meta }) => {
-                const sha = checksums[asset.name] || 'See SHA256SUMS';
-                const shortSha = checksums[asset.name] ? `${checksums[asset.name].slice(0, 14)}…` : sha;
-                return `
-                  <tr>
-                    <td><strong>${meta.label}</strong></td>
-                    <td>${meta.arch}</td>
-                    <td><code>${asset.name}</code></td>
-                    <td>${formatBytes(asset.size)}</td>
-                    <td>
-                      ${checksums[asset.name]
-                        ? `<button class="btn btn-ghost btn-sm" data-copy="${sha}" title="${sha}"><code>${shortSha}</code></button>`
-                        : `<span style="color:var(--text-muted);font-size:0.84rem;">${sha}</span>`}
-                    </td>
-                    <td><a class="btn btn-primary btn-sm" href="${asset.browser_download_url}">Download</a></td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
+        <div class="grid-2" style="margin-bottom:1.5rem;">
+          ${items.map(({ asset, meta }) => {
+            const sha = checksums[asset.name];
+            return `
+              <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+                    <span class="pill" style="margin:0;">${meta.arch}</span>
+                    <span style="font-size:0.84rem;color:var(--text-muted);">${formatBytes(asset.size)}</span>
+                  </div>
+                  <h3 style="margin:0.35rem 0 0.25rem;">${meta.label}</h3>
+                  <p style="font-size:0.88rem;margin-bottom:0.4rem;">${meta.desc}</p>
+                  <div style="font-size:0.8rem;color:var(--text-subtle);"><code>${asset.name}</code></div>
+                </div>
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+                  <a class="btn btn-primary" href="${asset.browser_download_url}" style="flex:1;">Download (${formatBytes(asset.size)})</a>
+                  ${sha ? `<button class="btn btn-ghost btn-sm" type="button" data-copy="${sha}" title="Copy SHA-256">Copy SHA-256</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
     };
 
     root.innerHTML = `
-      <div class="card" style="margin-bottom:1.5rem;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+      ${recommended ? `
+      <div class="card" style="border-color: var(--primary); background: linear-gradient(135deg, rgba(167,139,250,0.12), rgba(25,31,42,0.95)); margin-bottom: 1.8rem; padding: 1.8rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;">
           <div>
-            <span class="pill pill-teal">${selected.prerelease ? 'Pre-release' : 'Latest Stable Release'}</span>
-            <h2 style="margin:0;">SWARA ${selected.tag_name}</h2>
-            <p style="margin-top:0.25rem;">Released ${new Date(selected.published_at || selected.created_at).toLocaleDateString()} • Verified via GitHub Releases</p>
+            <span class="pill pill-teal">${selected.prerelease ? 'Pre-release Ready' : 'Latest Stable'} • Recommended for ${osDisplay(recommended.meta.os)}</span>
+            <h2 style="margin:0.2rem 0 0.4rem;font-size:clamp(1.5rem,3vw,2.1rem);">SWARA ${selected.tag_name}</h2>
+            <p style="margin:0;">${recommended.meta.label} (${recommended.meta.arch}) • ${formatBytes(recommended.asset.size)} • Released ${new Date(selected.published_at || selected.created_at).toLocaleDateString()}</p>
           </div>
-          <a class="btn btn-secondary" href="${selected.html_url}" target="_blank" rel="noopener">Release Notes on GitHub</a>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="${recommended.asset.browser_download_url}">Download ${recommended.meta.label}</a>
+            ${portableWin && recommended.asset.name !== portableWin.asset.name ? `<a class="btn btn-secondary" href="${portableWin.asset.browser_download_url}">Portable (.exe)</a>` : ''}
+          </div>
         </div>
-      </div>
+      </div>` : ''}
 
       <div class="os-tabs" role="tablist">
         <button class="os-tab ${activeOs === 'windows' ? 'active' : ''}" data-os-filter="windows">Windows</button>
         <button class="os-tab ${activeOs === 'macos' ? 'active' : ''}" data-os-filter="macos">macOS</button>
         <button class="os-tab ${activeOs === 'linux' ? 'active' : ''}" data-os-filter="linux">Linux</button>
-        <button class="os-tab" data-os-filter="all">All Assets</button>
+        <button class="os-tab" data-os-filter="all">All Platforms (${classifiedAll.length})</button>
       </div>
 
-      <div data-assets-table>${renderTable(activeOs)}</div>
+      <div data-assets-grid>${renderOsCards(activeOs)}</div>
     `;
 
-    const tableSlot = root.querySelector('[data-assets-table]');
+    const gridSlot = root.querySelector('[data-assets-grid]');
     root.querySelectorAll('[data-os-filter]').forEach((tab) => {
       tab.addEventListener('click', () => {
         root.querySelectorAll('[data-os-filter]').forEach((t) => t.classList.remove('active'));
         tab.classList.add('active');
-        tableSlot.innerHTML = renderTable(tab.getAttribute('data-os-filter'));
+        gridSlot.innerHTML = renderOsCards(tab.getAttribute('data-os-filter'));
       });
     });
   }

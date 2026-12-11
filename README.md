@@ -115,5 +115,5 @@ SWARA ships with Fluent translations across 21 languages:
 
 SWARA is free software licensed under the **GNU General Public License v3.0 or later ([`COPYING`](./COPYING))**.
 
-- **SWARA** — Copyright © 2026 Basavakiran (`BKiran27`) & SWARA Contributors (<https://github.com/BKiran27/SWARA>).
+- **SWARA** — Copyright © 2026 Basavakiran (`BKiran27`) (<https://github.com/BKiran27/SWARA>).
 - **Upstream Attribution & Notices:** Required copyright notices, GPL-3.0 modification disclosures, and third-party dependency attributions are maintained in [`NOTICE`](./NOTICE), [`docs/LICENSING.md`](./docs/LICENSING.md), and [`docs/THIRD-PARTY.md`](./docs/THIRD-PARTY.md).

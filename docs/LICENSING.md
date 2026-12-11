@@ -6,7 +6,7 @@
 
 - **Upstream Project**: [Sonora](https://github.com/sonorahq/sonora)
 - **Original Copyright**: Copyright © 2026 Sonora Contributors
-- **SWARA Derivative**: Copyright © 2026 BKiran27 & SWARA Contributors
+- **SWARA Derivative**: Copyright © 2026 Basavakiran (BKiran27)
 
 SWARA is an independent community fork and rebranding of Sonora. SWARA is **not affiliated with, endorsed by, or maintained by** the upstream Sonora project or its maintainers.
 

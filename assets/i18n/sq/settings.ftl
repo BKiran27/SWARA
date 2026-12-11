@@ -512,7 +512,7 @@ settings-team = Ekipi
 settings-role-lead-maintainer = Mirëmbajtës kryesor
 settings-role-maintainer = Mirëmbajtës
 settings-role-contributor = Kontribues
-settings-notice = Copyright © 2026 BKiran27 & SWARA Contributors, based on Sonora (Copyright © 2026 Sonora Contributors). SWARA vjen pa asnjë garanci. Është softuer i lirë, dhe mund ta rishpërndash sipas kushteve të GNU General Public License version 3 ose më vonë. SWARA është një klient jozyrtar.
+settings-notice = Copyright © 2026 Basavakiran (BKiran27), based on Sonora (Copyright © 2026 Sonora Contributors). SWARA vjen pa asnjë garanci. Është softuer i lirë, dhe mund ta rishpërndash sipas kushteve të GNU General Public License version 3 ose më vonë. SWARA është një klient jozyrtar.
 
 # themes
 theme-system = Sistemi

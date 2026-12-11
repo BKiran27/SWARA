@@ -510,7 +510,7 @@ settings-team = Ekip
 settings-role-lead-maintainer = Baş Bakımcı
 settings-role-maintainer = Bakımcı
 settings-role-contributor = Katkıda Bulunan
-settings-notice = Copyright © 2026 BKiran27 & SWARA Contributors, based on Sonora (Copyright © 2026 Sonora Contributors). SWARA kesinlikle hiçbir garanti vermez. Bu özgür bir yazılımdır ve GNU Genel Kamu Lisansı sürüm 3 ya da sonrasının koşulları altında yeniden dağıtabilirsin. SWARA resmi olmayan bir istemcidir.
+settings-notice = Copyright © 2026 Basavakiran (BKiran27), based on Sonora (Copyright © 2026 Sonora Contributors). SWARA kesinlikle hiçbir garanti vermez. Bu özgür bir yazılımdır ve GNU Genel Kamu Lisansı sürüm 3 ya da sonrasının koşulları altında yeniden dağıtabilirsin. SWARA resmi olmayan bir istemcidir.
 
 # themes
 theme-system = Sistem
