@@ -1,5 +1,5 @@
 #define AppName "SWARA"
-#define AppPublisher "SWARA (BKiran27)"
+#define AppPublisher "Basavakiran (BKiran27)"
 #define AppExeName "swara.exe"
 #define AppVersion GetEnv("SWARA_VERSION")
 #define SourceExe GetEnv("SWARA_EXE")

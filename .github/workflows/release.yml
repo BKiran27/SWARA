@@ -808,14 +808,14 @@ jobs:
           bundle: swara-${{ steps.meta.outputs.version }}-${{ matrix.variant.arch }}.flatpak
           arch: ${{ matrix.variant.arch }}
           upload-artifact: true
-          artifact-name: flatpak-${{ matrix.variant.arch }}
+          artifact-name: release-flatpak-${{ matrix.variant.arch }}
           # Like the executables, the bundle builds from source and restores nothing from the
           # Actions cache.
           cache: false
 
   flatpak-repo:
     needs: flatpak
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') && vars.SWARA_FLATPAK_GPG == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -824,7 +824,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          pattern: flatpak-*
+          pattern: release-flatpak-*
           path: bundles
           merge-multiple: true
 
@@ -906,7 +906,7 @@ jobs:
           git push --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" flatpak-repo
 
   release:
-    needs: [build, windows, bundle, appimage, flatpak, flatpak-repo]
+    needs: [build, windows, bundle, appimage, flatpak]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     permissions:
@@ -1062,7 +1062,7 @@ jobs:
 
   announce:
     needs: release
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') && vars.SWARA_DISCORD_ANNOUNCE == 'true'
     uses: ./.github/workflows/announce.yml
     secrets: inherit
     with:
@@ -1087,7 +1087,7 @@ jobs:
   # pushes swara-nightly-bin with, since one AUR account maintains both.
   aur:
     needs: release
-    if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
+    if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-') && vars.SWARA_AUR_ENABLED == 'true'
     runs-on: ubuntu-latest
     container: archlinux:base-devel
     defaults:

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Packs Sonora's licence, the third-party notices and the font and icon licences into the
+# Packs SWARA's licence, NOTICE, third-party notices and the font and icon licences into the
 # tarball every release and nightly publishes beside its binaries.
 set -euo pipefail
 
@@ -15,6 +15,7 @@ trap 'rm -rf "$STAGE"' EXIT
 
 cd "$ROOT"
 cp COPYING "$STAGE/LICENSE"
+cp NOTICE "$STAGE/NOTICE"
 cp docs/THIRD-PARTY.md "$STAGE/THIRD-PARTY.md"
 cp assets/fonts/LICENSE.txt "$STAGE/LICENSE.Inter"
 mkdir -p "$STAGE/icons"

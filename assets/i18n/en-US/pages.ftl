@@ -280,7 +280,7 @@ tags-comment = Comment
 tags-keep-dates = Keep file date
 
 # New releases
-releases-eyebrow = From artists you follow
+releases-eyebrow = SWARA Discover · From artists you follow
 releases-checking = Checking { $done } of { $total } artists
 releases-filters = Release types
 releases-filter-albums = Albums

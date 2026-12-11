@@ -471,7 +471,7 @@ settings-group-streaming = Streaming
 settings-group-spotify-connect = Spotify Connect
 settings-group-jellyfin-remote = Jellyfin remote control
 settings-group-youtube-cast = Google Cast
-settings-group-sessions = Sessions
+settings-group-sessions = SWARA Connect · Sessions
 settings-sessions-button = Show the Sessions button
 settings-sessions-official = Use the official SWARA Sessions server
 settings-sessions-server-hint = wss://sessions.example.com
@@ -547,7 +547,7 @@ settings-team-others = { $count ->
 }
 # Under the team, a link to the page about how the project uses AI tools.
 settings-ai = Learn how we use AI in development
-settings-notice = Copyright © 2026 BKiran27 & SWARA Contributors, based on Sonora (Copyright © 2026 Sonora Contributors). SWARA comes with absolutely no warranty. It is free software, and you are welcome to redistribute it under the terms of the GNU General Public License version 3 or later. SWARA is an unofficial client.
+settings-notice = Copyright © 2026 Basavakiran (BKiran27) & SWARA Contributors. Free software licensed under GNU GPL-3.0-or-later; includes upstream GPL-3.0-or-later components (Copyright © 2026 Sonora Contributors). Provided with no warranty.
 
 # themes
 theme-system = System

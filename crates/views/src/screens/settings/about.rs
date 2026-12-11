@@ -67,14 +67,7 @@ macro_rules! member {
     };
 }
 
-const MEMBERS: [Member; 6] = [
-    member!("BKiran27", Role::LeadMaintainer),
-    member!("nolight132", Role::LeadMaintainer),
-    member!("zxsleebu", Role::Maintainer),
-    member!("fx-got", Role::Maintainer),
-    member!("Makakashan", Role::Contributor),
-    member!("imizgun", Role::Contributor),
-];
+const MEMBERS: [Member; 1] = [member!("BKiran27", Role::LeadMaintainer)];
 
 impl SettingsView {
     pub(super) fn about_groups(&self) -> Vec<Group> {

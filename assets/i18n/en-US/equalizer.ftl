@@ -1,6 +1,6 @@
 equalizer-advanced = Advanced
 equalizer-simple = Simple
-equalizer-sound = Sound
+equalizer-sound = SWARA Studio Sound
 equalizer-profile-default = Default
 equalizer-profile-new = Profile { $number }
 equalizer-profile-pasted = Pasted profile

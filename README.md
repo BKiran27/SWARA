@@ -6,9 +6,11 @@
 
 ### Every Sound. One Universe.
 
-**A fast, native, cross-platform music application built in Rust with GPU-accelerated rendering.**
+**Maintained by [Basavakiran (BKiran27)](https://github.com/BKiran27)**
 
-[**Website**](https://bkiran27.github.io/SWARA/) · [**Download Portal**](https://bkiran27.github.io/SWARA/downloads/) · [**GitHub Releases**](https://github.com/BKiran27/SWARA/releases) · [**Documentation**](https://bkiran27.github.io/SWARA/docs/)
+A fast, native, cross-platform desktop music application built with **Rust** and **GPUI**.
+
+[**Official Website**](https://bkiran27.github.io/SWARA/) · [**Download Portal**](https://bkiran27.github.io/SWARA/downloads/) · [**Screenshots**](https://bkiran27.github.io/SWARA/screenshots/) · [**Documentation**](https://bkiran27.github.io/SWARA/docs/) · [**FAQ**](https://bkiran27.github.io/SWARA/faq/)
 
 [![CI](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml/badge.svg)](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml)
 [![Pages](https://github.com/BKiran27/SWARA/actions/workflows/pages.yml/badge.svg)](https://github.com/BKiran27/SWARA/actions/workflows/pages.yml)
@@ -20,45 +22,41 @@
 
 ## Product Overview
 
-**SWARA** brings your cloud streaming services, self-hosted media servers, and local music collection together inside a single native desktop workstation.
+**SWARA** unifies cloud streaming platforms, self-hosted media servers, and local high-resolution audio inside one sleek, native desktop workstation.
 
-Crafted in **Rust** and **GPUI**, SWARA pairs a responsive low-latency audio engine with an obsidian-and-violet dark aesthetic (`#090B10` canvas, `#11151D` chrome, `#191F2A` elevated surfaces, `#A78BFA` violet and `#36DCC0` teal accents), adaptive album artwork backdrops, and real-time audio visualization.
+Engineered around SWARA's Obsidian-Violet-Teal design system (`#090B10` canvas, `#11151D` chrome, `#191F2A` elevated surfaces, `#A78BFA` violet and `#36DCC0` teal accents), SWARA eliminates browser wrappers and Chromium bloat while delivering low-latency DSP, GPU-accelerated rendering, and deep platform integration.
 
-## Key Features
+## Distinctive Experiences
 
-- **Unified Streaming & Local Library:** Connect **Spotify**, **Apple Music**, **YouTube Music**, **TIDAL**, **Deezer**, **SoundCloud**, **Jellyfin**, **Plex**, **Subsonic / OpenSubsonic**, and local folders in one unified library.
-- **Audiophile Audio Pipeline:** Gapless playback, playback speed and pitch control, **10-band parametric equalizer** with **AutoEQ** headphone profiles, customizable output device selection, resampling controls, and bit-perfect / direct output modes where supported.
-- **Synchronized Lyrics & Karaoke:** Support for timestamped LRC and TTML files, word-by-word karaoke highlighting, background vocal tracks, and romanized lyric lines.
-- **SWARA Sessions & Social:** Shared listening rooms (`SWARA Sessions`), live **Discord Rich Presence**, and automatic scrobbling to **Last.fm**, **ListenBrainz**, **Libre.fm**, and **Maloja**.
-- **Power-User Workflow:** Full CLI (`swara`), shell completions (`bash`, `zsh`, `fish`), M3U/M3U8 import & export, built-in tag editor, keyboard shortcuts, and 21 languages via Fluent localization.
+| Pillar | Capabilities |
+| --- | --- |
+| **SWARA Discover** | Personalized music discovery shelves, new releases from followed artists, curated radio, and cross-provider search. |
+| **SWARA Pulse** | Immersive fullscreen Now Playing mode, GPU audio spectrum visualizer, dynamic album-art backdrops, and word-synced karaoke lyrics. |
+| **SWARA Flow** | Flexible playlists, smart playlists, queue radio autoplay, shuffle/repeat modes, and drag-and-drop queue curation. |
+| **SWARA Studio** | 10-band parametric equalizer, preamp control, AutoEQ headphone profile imports, speed/pitch adjustment, resampling, and per-device rules. |
+| **SWARA Connect** | Shared listening rooms (`SWARA Sessions`), live Discord Rich Presence, Spotify Connect, Jellyfin remote control, Google Cast, and Last.fm / ListenBrainz / Libre.fm / Maloja scrobbling. |
+| **SWARA Library** | Fast local folder scanning, artist & album views, filterable tables, favorites, listening history, embedded tag editing (`lofty`), and M3U/M3U8 import & export. |
 
 ## Download & Installation
 
-Visit the **[SWARA Download Portal](https://bkiran27.github.io/SWARA/downloads/)** or **[GitHub Releases](https://github.com/BKiran27/SWARA/releases)** to get the latest verified builds:
+Visit the **[SWARA Download Portal](https://bkiran27.github.io/SWARA/downloads/)** or **[GitHub Releases](https://github.com/BKiran27/SWARA/releases)** for verified releases and `SHA256SUMS` verification:
 
-| Platform | Architecture | Package Formats |
-| --- | --- | --- |
-| **Windows 11 / 10** (Primary) | `x64`, `ARM64` | `SWARA-Setup.exe` (Inno Setup installer), portable `.exe` |
-| **macOS 11+** | Universal (`Apple Silicon` + `Intel`) | `.dmg` / `SWARA.app` |
-| **Linux** | `x86_64`, `aarch64` | `.AppImage`, `.flatpak`, AUR (`swara-bin`), Nix flake |
-
-> Releases are built automatically through GitHub Actions and published directly on GitHub Releases with SHA-256 checksums.
+- **Windows 11 / 10 (Primary Target):** `SWARA-Setup.exe` (Inno Setup x64 installer), `SWARA-Setup-arm64.exe`, and portable Windows executables.
+- **macOS & Linux:** Verified release bundles and packages (`macOS .dmg`, `Linux .AppImage`, `.flatpak`, AUR `swara-bin`, and Nix flake) appear on GitHub Releases automatically as tagged builds publish.
 
 ## Supported Music Services
 
-| Category | Services | Requirements |
+| Category | Integrations | Notes |
 | --- | --- | --- |
-| **Streaming Platforms** | Spotify, Apple Music, YouTube Music, TIDAL, Deezer, SoundCloud | Official user login; active subscription / browser Widevine CDM where mandated by the provider |
-| **Self-Hosted Servers** | Jellyfin, Plex, Subsonic / Navidrome / Gonic | User server URL and account credentials / tokens |
-| **Local Music** | MP3, FLAC, M4A/AAC, OGG, Opus, WAV, AIFF, WebM, MKA, WavPack, APE | Local folders & M3U playlists |
+| **Streaming Platforms** | Spotify, Apple Music, YouTube Music, TIDAL, Deezer, SoundCloud | Official user sign-inflows; active subscriptions / user-consented browser Widevine CDM required where mandated by the service |
+| **Self-Hosted Servers** | Jellyfin, Plex, Subsonic / Navidrome / Gonic | Server URL + user authentication / API tokens |
+| **Local Audio** | MP3, FLAC, M4A/AAC, OGG, Opus, WAV, AIFF, WebM, MKA, WavPack, APE | Folder scanning, tag editor, M3U playlists, local encrypted playback cache |
 
-## Building from Source
-
-### Windows 11 (Primary Development Target)
+## Building from Source (Windows 11 Primary)
 
 1. Install **Visual Studio 2022 Build Tools** with the **Desktop development with C++** workload (MSVC `link.exe`/`cl.exe` + Windows 11 SDK).
-2. Install **Rust** (`winget install Rustlang.Rustup`). Cargo automatically selects the toolchain pinned in [`rust-toolchain.toml`](./rust-toolchain.toml).
-3. Inside **Developer PowerShell for VS 2022**:
+2. Install **Rust** (`winget install Rustlang.Rustup`). Cargo picks up the pinned `1.100.0` toolchain from [`rust-toolchain.toml`](./rust-toolchain.toml).
+3. Build and test inside **Developer PowerShell for VS 2022**:
 
 ```powershell
 git clone https://github.com/BKiran27/SWARA.git
@@ -67,22 +65,18 @@ cargo test --workspace --locked
 cargo build --release --locked --package swara
 ```
 
-See **[docs/WINDOWS_SETUP.md](./docs/WINDOWS_SETUP.md)** for full Windows & Inno Setup packaging steps, and **[docs/BUILD.md](./docs/BUILD.md)** for Linux and macOS build instructions.
+See **[docs/WINDOWS_SETUP.md](./docs/WINDOWS_SETUP.md)** for Inno Setup installer packaging and **[docs/BUILD.md](./docs/BUILD.md)** for Linux and macOS instructions.
 
-## Documentation & Links
+## Documentation & Governance
 
-- **[Website](https://bkiran27.github.io/SWARA/)** · **[Downloads](https://bkiran27.github.io/SWARA/downloads/)** · **[Docs Hub](https://bkiran27.github.io/SWARA/docs/)**
-- [Architecture Overview](./docs/ARCHITECTURE.md)
-- [Windows 11 Build & Installer Guide](./docs/WINDOWS_SETUP.md)
-- [Cross-Platform Build Guide](./docs/BUILD.md)
-- [Music Providers & Integrations](./docs/PROVIDERS.md)
-- [Command-Line Interface (`swara` CLI)](./crates/cli/README.md)
-- [Roadmap](./docs/ROADMAP.md)
-- [Privacy Policy](./docs/PRIVACY.md)
+- **Maintainer:** Basavakiran (`BKiran27`) — <https://github.com/BKiran27/SWARA>
+- **Portal Routes:** [Features](https://bkiran27.github.io/SWARA/features/) · [Screenshots](https://bkiran27.github.io/SWARA/screenshots/) · [Downloads](https://bkiran27.github.io/SWARA/downloads/) · [Docs](https://bkiran27.github.io/SWARA/docs/) · [FAQ](https://bkiran27.github.io/SWARA/faq/)
+- **Guides:** [Architecture](./docs/ARCHITECTURE.md) · [Windows Setup](./docs/WINDOWS_SETUP.md) · [Providers](./docs/PROVIDERS.md) · [CLI](./crates/cli/README.md) · [Roadmap](./docs/ROADMAP.md) · [Privacy](./docs/PRIVACY.md)
+- **Project Policies:** [Contributing](./CONTRIBUTING.md) · [Security Policy](./SECURITY.md)
 
 ## Localization
 
-SWARA supports 21 languages via Fluent localization (`assets/i18n/*`):
+SWARA ships with Fluent translations across 21 languages:
 
 <!-- i18n:start -->
 
@@ -114,23 +108,12 @@ SWARA supports 21 languages via Fluent localization (`assets/i18n/*`):
 
 ## Troubleshooting
 
-- **Settings location:** `%APPDATA%\swara\settings.toml` (Windows), `~/.config/swara/settings.toml` (Linux), `~/Library/Application Support/swara/settings.toml` (macOS).
-- **Diagnostic logs:** Run with `SWARA_LOG=debug` and inspect `%LOCALAPPDATA%\swara\swara.log` (Windows), `~/.local/state/swara/swara.log` (Linux), or `~/Library/Caches/swara/swara.log` (macOS).
-- **Renderer fallback:** Set `SWARA_BLUR=0` if GPU backdrop blur causes artifacts on older graphics drivers.
+- **Settings & Logs:** Settings live at `%APPDATA%\swara\settings.toml` (Windows), `~/.config/swara/settings.toml` (Linux), or `~/Library/Application Support/swara/settings.toml` (macOS). Run with `SWARA_LOG=debug` to write verbose diagnostics to `swara.log`.
+- **GPU Blur Toggle:** Set `SWARA_BLUR=0` if GPU backdrop blur causes rendering issues on older drivers.
 
-## Contributing
-
-Contributions are welcome! Please read [`.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md) and [`AGENTS.md`](./AGENTS.md), then validate your changes before opening a pull request:
-
-```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test --workspace --locked
-```
-
-## License & Legal Notice
+## License & Legal Notices
 
 SWARA is free software licensed under the **GNU General Public License v3.0 or later ([`COPYING`](./COPYING))**.
 
-- **SWARA** — Copyright © 2026 BKiran27 & SWARA Contributors (<https://github.com/BKiran27/SWARA>)
-- See [`NOTICE`](./NOTICE), [`docs/LICENSING.md`](./docs/LICENSING.md), and [`docs/THIRD-PARTY.md`](./docs/THIRD-PARTY.md) for required copyright notices, third-party dependency attributions, and upstream Sonora (`sonorahq/sonora`, Copyright © 2026 Sonora Contributors) GPL-3.0-or-later origin disclosures.
+- **SWARA** — Copyright © 2026 Basavakiran (`BKiran27`) & SWARA Contributors (<https://github.com/BKiran27/SWARA>).
+- **Upstream Attribution & Notices:** Required copyright notices, GPL-3.0 modification disclosures, and third-party dependency attributions are maintained in [`NOTICE`](./NOTICE), [`docs/LICENSING.md`](./docs/LICENSING.md), and [`docs/THIRD-PARTY.md`](./docs/THIRD-PARTY.md).
