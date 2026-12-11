@@ -9,7 +9,7 @@
 **A fast, native, GPU-accelerated desktop music workstation crafted in Rust & GPUI.**
 
 [![Website](https://img.shields.io/badge/Website-bkiran27.github.io%2FSWARA-A78BFA?style=for-the-badge)](https://bkiran27.github.io/SWARA/)
-[![Download](https://img.shields.io/badge/Download-v0.53.0--beta.1-36DCC0?style=for-the-badge)](https://bkiran27.github.io/SWARA/downloads/)
+[![Download](https://img.shields.io/badge/Download-v0.53.0--beta.2-36DCC0?style=for-the-badge)](https://bkiran27.github.io/SWARA/downloads/)
 [![CI](https://img.shields.io/github/actions/workflow/status/BKiran27/SWARA/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/BKiran27/SWARA/pages.yml?branch=main&style=for-the-badge&label=Pages)](https://github.com/BKiran27/SWARA/actions/workflows/pages.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPLv3%2B-191F2A?style=for-the-badge)](./COPYING)
@@ -38,16 +38,16 @@ Most modern desktop music apps wrap heavy web browsers inside Electron. **SWARA*
 
 ## Download SWARA
 
-Get the latest builds effortlessly from the **[SWARA Download Portal](https://bkiran27.github.io/SWARA/downloads/)** or directly from **[GitHub Releases (`v0.53.0-beta.1`)](https://github.com/BKiran27/SWARA/releases/tag/v0.53.0-beta.1)**:
+Get the latest builds effortlessly from the **[SWARA Download Portal](https://bkiran27.github.io/SWARA/downloads/)** or directly from **[GitHub Releases (`v0.53.0-beta.2`)](https://github.com/BKiran27/SWARA/releases/tag/v0.53.0-beta.2)**:
 
 | Platform | Package | Direct Download |
 | --- | --- | --- |
-| **Windows 11 / 10 (x64)** | Standard Installer | [`SWARA-Setup.exe`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/SWARA-Setup.exe) |
-| **Windows 11 / 10 (x64)** | Portable Executable | [`swara-v0.53.0-beta.1-x86_64-pc-windows-msvc.exe`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/swara-v0.53.0-beta.1-x86_64-pc-windows-msvc.exe) |
-| **Windows (ARM64)** | ARM64 Installer | [`SWARA-Setup-arm64.exe`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/SWARA-Setup-arm64.exe) |
-| **macOS 11+ (Universal)** | Disk Image | [`swara-v0.53.0-beta.1-macos.dmg`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/swara-v0.53.0-beta.1-macos.dmg) |
-| **Linux (`x86_64`)** | AppImage / Flatpak | [`swara-v0.53.0-beta.1-x86_64.AppImage`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/swara-v0.53.0-beta.1-x86_64.AppImage) · [`x86_64.flatpak`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/swara-v0.53.0-beta.1-x86_64.flatpak) |
-| **All Releases** | Checksums (`SHA256SUMS`) | [`SHA256SUMS`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.1/SHA256SUMS) |
+| **Windows 11 / 10 (x64)** | Standard Installer | [`SWARA-Setup.exe`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/SWARA-Setup.exe) |
+| **Windows 11 / 10 (x64)** | Portable Executable | [`swara-v0.53.0-beta.2-x86_64-pc-windows-msvc.exe`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/swara-v0.53.0-beta.2-x86_64-pc-windows-msvc.exe) |
+| **Windows (ARM64)** | ARM64 Installer | [`SWARA-Setup-arm64.exe`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/SWARA-Setup-arm64.exe) |
+| **macOS 11+ (Universal)** | Disk Image | [`swara-v0.53.0-beta.2-macos.dmg`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/swara-v0.53.0-beta.2-macos.dmg) |
+| **Linux (`x86_64`)** | AppImage / Flatpak | [`swara-v0.53.0-beta.2-x86_64.AppImage`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/swara-v0.53.0-beta.2-x86_64.AppImage) · [`x86_64.flatpak`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/swara-v0.53.0-beta.2-x86_64.flatpak) |
+| **All Releases** | Checksums (`SHA256SUMS`) | [`SHA256SUMS`](https://github.com/BKiran27/SWARA/releases/download/v0.53.0-beta.2/SHA256SUMS) |
 
 > [!TIP]
 > Verify Windows installers locally in PowerShell before installing:
