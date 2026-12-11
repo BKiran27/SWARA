@@ -1,6 +1,6 @@
 # SWARA Architecture
 
-**SWARA** (*Every Sound. One Universe.*) is a native cross-platform desktop music client written in Rust on top of GPUI, forked from [sonorahq/sonora](https://github.com/sonorahq/sonora).
+**SWARA** (*Every Sound. One Universe.*) is a native cross-platform desktop music application written in Rust and powered by GPUI.
 
 ## Workspace Structure
 

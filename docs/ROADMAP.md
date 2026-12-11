@@ -3,7 +3,7 @@
 SWARA builds atop the upstream Sonora Rust + GPUI foundation while evolving its own visual polish, Windows experience, and intelligent discovery tools.
 
 ## Completed in Initial Release
-- [x] Full fork of upstream `sonorahq/sonora` preserving all 34 Rust crates and provider integrations.
+- [x] Complete 34-crate Rust & GPUI workspace covering playback, DSP, lyrics, storage, and provider adapters.
 - [x] Original **SWARA** geometric soundwave identity (`assets/icon.svg`, `.ico`, `.icns`, Linux PNGs, tray templates).
 - [x] SWARA Obsidian-Violet-Teal dark design system (`#090B10` / `#11151D` / `#191F2A`, `#A78BFA` + `#36DCC0` accents) in `crates/ui/src/theme.rs`.
 - [x] Application, binary (`swara`), CLI (`swara`), URL scheme (`swara://`), storage/cache paths, and Fluent translations across 21 languages.

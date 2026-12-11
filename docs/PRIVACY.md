@@ -96,10 +96,6 @@ teal.fm has no server of its own to send listens to. SWARA signs in to the user'
 
 The keys, tokens and app passwords that link these accounts are stored in SWARA's accounts folder next to the streaming sign-ins, in files on Linux and macOS only the user can read.
 
-## About page
-
-The About section of the settings loads contributors' profile pictures from GitHub when it is opened.
-
 ## Authentication credentials
 
 Authentication credentials used by SWARA are stored locally on the user's device.

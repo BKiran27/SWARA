@@ -1,6 +1,6 @@
 # Maintainer: Basavakiran (BKiran27)
 
-# Rendered every night from packaging/aur/swara-nightly-bin/PKGBUILD in github.com/sonorahq/sonora by its
+# Rendered every night from packaging/aur/swara-nightly-bin/PKGBUILD in github.com/BKiran27/SWARA by its
 # nightly workflow, which overwrites any change made in the AUR repository.
 
 pkgname=swara-nightly-bin
