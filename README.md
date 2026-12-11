@@ -6,7 +6,9 @@
 
 ### Every Sound. One Universe.
 
-**Maintained by [Basavakiran (BKiran27)](https://github.com/BKiran27)**
+**Current maintainer: [Basavakiran (BKiran27)](https://github.com/BKiran27)**
+
+SWARA is independently maintained going forward. Earlier development history and contributor credits remain available in the [`swara` branch](https://github.com/BKiran27/SWARA/tree/swara).
 
 A fast, native, cross-platform desktop music application built with **Rust** and **GPUI**.
 
