@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screenshots &amp; Interface Gallery — SWARA</title>
+  <meta name="description" content="Explore SWARA's visual modules: Discover, Pulse fullscreen visualizer, Flow playlists, Studio 10-band EQ, Connect, and Library." />
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../features/">Features</a>
+        <a href="./" class="active">Screenshots</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../docs/">Docs</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="../downloads/" class="btn btn-primary btn-sm">Download</a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill">Visual Showcase</span>
+        <h1>Inside the SWARA Desktop Experience</h1>
+        <p>Interactive architectural views of SWARA's six signature modules designed in Obsidian (<code>#090B10</code>), Violet (<code>#A78BFA</code>), and Teal (<code>#36DCC0</code>).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <span class="pill">01 · SWARA Discover</span>
+          <h3>Personalized Discovery &amp; Releases</h3>
+          <p style="margin-bottom:1rem;">Unified Home shelves, artist follow feeds, editors' picks, and instant cross-provider search results rendered natively by GPUI.</p>
+          <div style="background:#0B0E14;border:1px solid var(--border);border-radius:12px;padding:1rem;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.75rem;font-size:0.78rem;color:var(--secondary);">
+              <span>SWARA DISCOVER</span><span>SPOTIFY · TIDAL · LOCAL</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;">
+              <div style="height:68px;border-radius:8px;background:linear-gradient(135deg,#A78BFA44,#191F2A);padding:0.5rem;font-size:0.75rem;font-weight:600;">New Releases</div>
+              <div style="height:68px;border-radius:8px;background:linear-gradient(135deg,#36DCC044,#191F2A);padding:0.5rem;font-size:0.75rem;font-weight:600;">Daily Radio</div>
+              <div style="height:68px;border-radius:8px;background:linear-gradient(135deg,#A78BFA22,#11151D);padding:0.5rem;font-size:0.75rem;font-weight:600;">Editors' Picks</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-teal">02 · SWARA Pulse</span>
+          <h3>Immersive Fullscreen &amp; Visualizer</h3>
+          <p style="margin-bottom:1rem;">Fullscreen Now Playing canvas combining WGSL lattice/wave shaders, FFT spectrum metering, dynamic cover tinting, and karaoke lyrics.</p>
+          <div style="background:radial-gradient(circle at 30% 30%,#A78BFA33,#090B10 70%);border:1px solid var(--border);border-radius:12px;padding:1rem;">
+            <div style="display:flex;align-items:center;gap:0.9rem;">
+              <div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#A78BFA,#36DCC0);"></div>
+              <div>
+                <div style="font-weight:700;">Word-Synced Karaoke &amp; Visualizer</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Romanized &amp; TTML multi-line support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill">03 · SWARA Studio</span>
+          <h3>Parametric 10-Band EQ &amp; AutoEQ</h3>
+          <p style="margin-bottom:1rem;">Interactive frequency response curve, Equalizer APO import/export, preamp clip detection, and per-audio-output device profiles.</p>
+          <div style="background:#0B0E14;border:1px solid var(--border);border-radius:12px;padding:0.85rem;font-family:var(--font-mono);font-size:0.8rem;color:#C4B5FD;">
+            Filter 1: Peak 62 Hz • +3.5 dB • Q 1.4<br />
+            Filter 2: High Shelf 8.0 kHz • +2.0 dB<br />
+            Output: WASAPI Shared / Exclusive • 96 kHz
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-teal">04 · SWARA Connect &amp; Flow</span>
+          <h3>Sessions, Scrobbling &amp; Library Control</h3>
+          <p style="margin-bottom:1rem;">Host shared queues via SWARA Sessions, broadcast Discord Rich Presence, edit audio tags with <code>lofty</code>, and organize smart playlists.</p>
+          <div style="background:#0B0E14;border:1px solid var(--border);border-radius:12px;padding:0.85rem;font-size:0.84rem;color:var(--text-muted);">
+            <strong style="color:var(--text);">Connected Bridges:</strong> Last.fm · ListenBrainz · Libre.fm · Maloja · Discord RPC · Spotify Connect
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top:2rem;">
+        <div class="card">
+          <p style="margin-bottom:0.85rem;">The interactive panels above illustrate SWARA's compiled GPUI layouts without substituting pre-rendered promotional mockups. Real Windows, macOS, and Linux binaries are built transparently through GitHub Actions CI.</p>
+          <a href="../downloads/" class="btn btn-primary btn-sm">Go to Download Portal</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>SWARA — Maintained by Basavakiran (BKiran27).</span>
+        <span><a href="../faq/">FAQ</a> · <a href="../privacy/">Privacy</a> · <a href="../licenses/">Licenses</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — SWARA</title>
+  <meta name="description" content="Explore SWARA's audio engine, 10-band parametric EQ, AutoEQ profiles, multi-provider streaming, lyrics karaoke, and CLI." />
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="./" class="active">Features</a>
+        <a href="../screenshots/">Screenshots</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../docs/">Docs</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="../downloads/" class="btn btn-primary btn-sm">Download</a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill">Architecture &amp; Capabilities</span>
+        <h1>Crafted for Sound Purists</h1>
+        <p>Every subsystem in SWARA is built in native Rust for instant responsiveness, bit-accurate DSP, and clean multi-source organization.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h3>SWARA Discover — Multi-Provider Discovery</h3>
+          <p>Switch effortlessly between Spotify, Apple Music, YouTube Music, TIDAL, Deezer, SoundCloud, Jellyfin, Plex, Subsonic/OpenSubsonic, and local files without changing players.</p>
+        </div>
+        <div class="card">
+          <h3>SWARA Studio — 10-Band EQ &amp; AutoEQ</h3>
+          <p>Custom 10-band equalizer with AutoEQ import support, preamp headroom control, configurable resampling quality, speed/pitch adjustment, and bit-perfect direct device mode.</p>
+        </div>
+        <div class="card">
+          <h3>SWARA Pulse — Fullscreen &amp; Karaoke Lyrics</h3>
+          <p>Supports synced LRC and TTML files with syllable-level karaoke progression, secondary background vocal tracks, and romanized lines above GPU-blurred cover art.</p>
+        </div>
+        <div class="card">
+          <h3>SWARA Library &amp; Flow — Smart Library &amp; Tags</h3>
+          <p>Scan folders of MP3, FLAC, M4A, OGG, Opus, WAV, AIFF, WavPack, and APE files. Edit metadata tags directly via <code>lofty</code> and import or export M3U/M3U8 playlists.</p>
+        </div>
+        <div class="card">
+          <h3>SWARA Connect — Sessions, Discord &amp; Scrobbling</h3>
+          <p>Shared queues with friends via SWARA Sessions, Discord Rich Presence, Google Cast, Spotify Connect, and scrobbling for Last.fm, ListenBrainz, Libre.fm, Maloja, and teal.fm.</p>
+        </div>
+        <div class="card">
+          <h3>CLI Automation &amp; OS Integration</h3>
+          <p>Control playback, manage queues, search tracks, watch JSON playback events, and generate <code>bash</code>/<code>zsh</code>/<code>fish</code> completions directly from the <code>swara</code> binary.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>SWARA — Every Sound. One Universe.</span>
+        <span><a href="../downloads/">Downloads</a> · <a href="../docs/">Docs</a> · <a href="../licenses/">Licenses</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

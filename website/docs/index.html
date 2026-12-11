@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — SWARA</title>
+  <meta name="description" content="Build, setup, provider configuration, CLI usage, and troubleshooting documentation for SWARA." />
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../features/">Features</a>
+        <a href="../screenshots/">Screenshots</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="./" class="active">Docs</a>
+        <a href="../faq/">FAQ</a>
+        <a href="../about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="../downloads/" class="btn btn-primary btn-sm">Download</a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill pill-teal">Documentation Hub</span>
+        <h1>Guides &amp; Reference</h1>
+        <p>Everything needed to build, configure, automate, and troubleshoot SWARA on Windows, macOS, and Linux.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <h3>Windows 11 Build &amp; Packaging</h3>
+          <p style="margin-bottom:0.85rem;">Requires Visual Studio 2022 Build Tools (Desktop C++ workload + Windows 11 SDK), Rust <code>1.100.0</code>, and optional Inno Setup 6.</p>
+          <pre><code>cargo test --workspace --locked
+cargo build --release --locked --package swara
+.\packaging\windows\build-installer.ps1 -Version "0.53.0"</code></pre>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/BKiran27/SWARA/blob/main/docs/WINDOWS_SETUP.md" target="_blank" rel="noopener">Read docs/WINDOWS_SETUP.md</a>
+        </div>
+        <div class="card">
+          <h3>Command-Line Control (<code>swara</code> CLI)</h3>
+          <p style="margin-bottom:0.85rem;">Control a running desktop instance over its local socket, script searches, inspect JSON state, or generate completions.</p>
+          <pre><code>swara toggle
+swara current --json
+swara search "ambient electronics" --json
+swara completions powershell</code></pre>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/BKiran27/SWARA/blob/main/crates/cli/README.md" target="_blank" rel="noopener">Read CLI Reference</a>
+        </div>
+      </div>
+
+      <div class="container grid-3">
+        <div class="card">
+          <h3>Architecture</h3>
+          <p style="margin-bottom:0.8rem;">34-crate Rust workspace separating GPUI views, reactive state, SQLite storage, DSP, and provider adapters.</p>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/BKiran27/SWARA/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">docs/ARCHITECTURE.md</a>
+        </div>
+        <div class="card">
+          <h3>Music Providers</h3>
+          <p style="margin-bottom:0.8rem;">Official authentication flows, Widevine requirements for encrypted streams, and self-hosted server configuration.</p>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/BKiran27/SWARA/blob/main/docs/PROVIDERS.md" target="_blank" rel="noopener">docs/PROVIDERS.md</a>
+        </div>
+        <div class="card">
+          <h3>Linux &amp; macOS Builds</h3>
+          <p style="margin-bottom:0.8rem;">System package lists for Ubuntu/Debian, Nix flake usage, Flatpak bundles, and Xcode command-line tools.</p>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/BKiran27/SWARA/blob/main/docs/BUILD.md" target="_blank" rel="noopener">docs/BUILD.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>SWARA — Every Sound. One Universe.</span>
+        <span><a href="../privacy/">Privacy</a> · <a href="../licenses/">Licenses &amp; Attribution</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

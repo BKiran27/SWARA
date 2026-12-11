@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — SWARA</title>
+  <meta name="description" content="About SWARA, its visual design system, and maintainers." />
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../features/">Features</a>
+        <a href="../screenshots/">Screenshots</a>
+        <a href="../downloads/">Downloads</a>
+        <a href="../docs/">Docs</a>
+        <a href="../faq/">FAQ</a>
+        <a href="./" class="active">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="../downloads/" class="btn btn-primary btn-sm">Download</a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill">Product &amp; Identity</span>
+        <h1>About SWARA</h1>
+        <p><strong>SWARA</strong> (<em>Every Sound. One Universe.</em>) is owned and maintained by <strong>Basavakiran (BKiran27)</strong> as an open, native Rust music workstation prioritizing speed, audio fidelity, and uncluttered design.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>SWARA Design System Palette</h2>
+          <p>Click any swatch to copy its hex token. The desktop application and web portal share identical Obsidian, Violet, and Teal foundations.</p>
+        </div>
+        <div class="swatch-grid" style="margin-bottom:2.8rem;">
+          <div class="swatch" data-copy="#090B10"><div class="swatch-color" style="background:#090B10;"></div><strong>Obsidian Canvas</strong><div style="color:var(--text-muted);font-size:0.84rem;font-family:var(--font-mono);">#090B10</div></div>
+          <div class="swatch" data-copy="#11151D"><div class="swatch-color" style="background:#11151D;"></div><strong>Secondary Panel</strong><div style="color:var(--text-muted);font-size:0.84rem;font-family:var(--font-mono);">#11151D</div></div>
+          <div class="swatch" data-copy="#191F2A"><div class="swatch-color" style="background:#191F2A;"></div><strong>Elevated Surface</strong><div style="color:var(--text-muted);font-size:0.84rem;font-family:var(--font-mono);">#191F2A</div></div>
+          <div class="swatch" data-copy="#A78BFA"><div class="swatch-color" style="background:#A78BFA;"></div><strong>Primary Violet</strong><div style="color:var(--text-muted);font-size:0.84rem;font-family:var(--font-mono);">#A78BFA</div></div>
+          <div class="swatch" data-copy="#36DCC0"><div class="swatch-color" style="background:#36DCC0;"></div><strong>Secondary Teal</strong><div style="color:var(--text-muted);font-size:0.84rem;font-family:var(--font-mono);">#36DCC0</div></div>
+        </div>
+
+        <div class="card">
+          <h3>Open-Source Stewardship &amp; Attribution</h3>
+          <p style="margin-bottom:0.8rem;">SWARA is maintained at <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline;">github.com/BKiran27/SWARA</a> under GPL-3.0-or-later and builds upon upstream open-source work by Sonora Contributors, preserving all required notices and source freedoms.</p>
+          <a href="../licenses/" class="btn btn-secondary btn-sm">View Full Licenses &amp; NOTICE</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>SWARA — Every Sound. One Universe.</span>
+        <span><a href="../privacy/">Privacy</a> · <a href="../licenses/">Licenses</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
