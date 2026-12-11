@@ -5,6 +5,14 @@
 
   const toggle = document.querySelector('[data-nav-toggle]');
   const navLinks = document.querySelector('[data-nav-links]');
+  const downloadsLink = navLinks && [...navLinks.querySelectorAll('a')].find((link) => link.getAttribute('href').endsWith('downloads/'));
+  if (downloadsLink && !navLinks.querySelector('[data-player-link]')) {
+    const playerLink = document.createElement('a');
+    playerLink.href = downloadsLink.getAttribute('href').replace(/downloads\/$/, 'player/');
+    playerLink.textContent = 'Web Player';
+    playerLink.dataset.playerLink = '';
+    downloadsLink.insertAdjacentElement('beforebegin', playerLink);
+  }
   if (toggle && navLinks) {
     toggle.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');

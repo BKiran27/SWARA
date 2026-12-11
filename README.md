@@ -10,7 +10,7 @@
 
 A fast, native, cross-platform desktop music application built with **Rust** and **GPUI**.
 
-[**Official Website**](https://bkiran27.github.io/SWARA/) · [**Download Portal**](https://bkiran27.github.io/SWARA/downloads/) · [**Screenshots**](https://bkiran27.github.io/SWARA/screenshots/) · [**Documentation**](https://bkiran27.github.io/SWARA/docs/) · [**FAQ**](https://bkiran27.github.io/SWARA/faq/)
+[**Official Website**](https://bkiran27.github.io/SWARA/) · [**Web Player**](https://bkiran27.github.io/SWARA/player/) · [**Download Portal**](https://bkiran27.github.io/SWARA/downloads/) · [**Screenshots**](https://bkiran27.github.io/SWARA/screenshots/) · [**Documentation**](https://bkiran27.github.io/SWARA/docs/) · [**FAQ**](https://bkiran27.github.io/SWARA/faq/)
 
 [![CI](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml/badge.svg)](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml)
 [![Pages](https://github.com/BKiran27/SWARA/actions/workflows/pages.yml/badge.svg)](https://github.com/BKiran27/SWARA/actions/workflows/pages.yml)
@@ -23,6 +23,8 @@ A fast, native, cross-platform desktop music application built with **Rust** and
 ## Product Overview
 
 **SWARA** unifies cloud streaming platforms, self-hosted media servers, and local high-resolution audio inside one sleek, native desktop workstation.
+
+The companion **[Web Player](https://bkiran27.github.io/SWARA/player/)** is an installable, offline-capable browser player for local audio files. Selected files stay on the device; playback formats depend on browser support.
 
 Engineered around SWARA's Obsidian-Violet-Teal design system (`#090B10` canvas, `#11151D` chrome, `#191F2A` elevated surfaces, `#A78BFA` violet and `#36DCC0` teal accents), SWARA eliminates browser wrappers and Chromium bloat while delivering low-latency DSP, GPU-accelerated rendering, and deep platform integration.
 

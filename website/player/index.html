@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="description" content="Play audio files from your device in SWARA's private, browser-based music player." />
+  <link rel="icon" href="../assets/swara-icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Web Player — SWARA</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="SWARA home">
+      <img src="../assets/swara-icon.svg" alt="" width="34" height="34" />
+      <span>SWARA</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-section">Web Player</span>
+    </a>
+    <nav class="topbar-actions" aria-label="Site">
+      <a href="../">Website</a>
+      <button id="install-app" class="install-button" type="button" hidden>Install app</button>
+    </nav>
+  </header>
+
+  <main class="player-shell">
+    <section class="library" aria-labelledby="library-title">
+      <div class="eyebrow"><span class="status-dot"></span> PRIVATE BY DESIGN</div>
+      <div class="library-heading">
+        <div>
+          <h1 id="library-title">Your music,<br /><span>your space.</span></h1>
+          <p class="intro">Play audio files from this device. Your music stays in your browser and is never uploaded.</p>
+        </div>
+        <div class="library-actions">
+          <label class="button button-primary" for="audio-files">＋ Add audio</label>
+          <input id="audio-files" class="visually-hidden" type="file" accept="audio/*,.mp3,.flac,.wav,.m4a,.aac,.ogg,.opus,.aiff,.aif,.ape,.wv" multiple />
+          <button id="clear-library" class="button button-quiet" type="button" disabled>Clear</button>
+        </div>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" aria-label="Add music files">
+        <span class="drop-icon" aria-hidden="true">♫</span>
+        <div>
+          <strong>Drop audio files here</strong>
+          <p>or use <label for="audio-files" class="inline-link">Add audio</label> to choose tracks from your device</p>
+        </div>
+      </div>
+
+      <div class="track-heading">
+        <div>
+          <h2>Local library</h2>
+          <p id="track-count">No tracks added</p>
+        </div>
+        <label class="search-box">
+          <span class="visually-hidden">Search your library</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="search-tracks" type="search" placeholder="Filter tracks" autocomplete="off" disabled />
+        </label>
+      </div>
+      <ol id="track-list" class="track-list" aria-label="Local audio tracks"></ol>
+      <div id="empty-library" class="empty-state">
+        <div class="empty-art" aria-hidden="true">♫</div>
+        <strong>Your library starts here</strong>
+        <p>Add a few audio files to build a listening queue.</p>
+      </div>
+      <p id="player-status" class="status-message" role="status" aria-live="polite">Ready when you are. Choose audio files to get started.</p>
+    </section>
+
+    <aside class="now-playing" aria-label="Now playing">
+      <div class="now-playing-top">
+        <span class="eyebrow">NOW PLAYING</span>
+        <span class="local-badge"><span aria-hidden="true">●</span> ON THIS DEVICE</span>
+      </div>
+      <div id="cover-art" class="cover-art" aria-hidden="true">
+        <div class="cover-rings"></div>
+        <span id="cover-letter">S</span>
+        <div class="cover-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="track-info">
+        <h2 id="now-title">Nothing playing</h2>
+        <p id="now-artist">Add audio from your device</p>
+      </div>
+      <div class="transport">
+        <div class="progress-labels">
+          <span id="elapsed-time">0:00</span>
+          <span id="duration-time">0:00</span>
+        </div>
+        <label class="visually-hidden" for="seek">Seek through track</label>
+        <input id="seek" class="range" type="range" min="0" max="0" value="0" step="0.1" disabled />
+        <div class="transport-buttons">
+          <button id="shuffle" class="icon-button secondary-control" type="button" aria-label="Shuffle off" aria-pressed="false" disabled>⤨</button>
+          <button id="previous" class="icon-button" type="button" aria-label="Previous track" disabled>〈</button>
+          <button id="play-pause" class="play-button" type="button" aria-label="Play" disabled>▶</button>
+          <button id="next" class="icon-button" type="button" aria-label="Next track" disabled>〉</button>
+          <button id="repeat" class="icon-button secondary-control" type="button" aria-label="Repeat off" aria-pressed="false" disabled>↻</button>
+        </div>
+        <div class="volume-row">
+          <span aria-hidden="true">◖</span>
+          <label class="visually-hidden" for="volume">Volume</label>
+          <input id="volume" class="range volume-range" type="range" min="0" max="1" value="0.8" step="0.01" />
+          <span aria-hidden="true">◗</span>
+        </div>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">▣</span> Files are read locally. Nothing is sent to a server.</p>
+      <audio id="audio" preload="metadata"></audio>
+    </aside>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

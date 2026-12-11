@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased] - SWARA Derivative (BKiran27/SWARA)
 
+### Added
+
+- Add a private, installable browser player for local audio files.
+- Link the browser player from SWARA's website and feature page.
+
 ### Changed
 
 - **Complete Rebranding to SWARA (*Every Sound. One Universe.*)**:
