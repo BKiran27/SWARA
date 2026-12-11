@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloads — SWARA</title>
+  <meta name="description" content="Download verified SWARA installers and binaries for Windows, macOS, and Linux from GitHub Releases with SHA-256 checksums." />
+  <link rel="icon" href="../assets/favicon.ico" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../features/">Features</a>
+        <a href="./" class="active">Downloads</a>
+        <a href="../changelog/">Changelog</a>
+        <a href="../docs/">Docs</a>
+        <a href="../about/">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
+        <a href="./" class="btn btn-primary btn-sm">Download</a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="pill pill-teal">GitHub Releases Distribution</span>
+        <h1>Download SWARA</h1>
+        <p>Live release metadata, direct GitHub Release asset links, and SHA-256 verification checksums.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div data-downloads-root>
+          <div class="card"><p>Loading live releases from <code>github.com/BKiran27/SWARA/releases</code>…</p></div>
+        </div>
+
+        <div class="grid-3" style="margin-top:2.2rem;">
+          <div class="card">
+            <h3>Windows Verification</h3>
+            <p style="margin-bottom:0.8rem;">Verify downloaded installers in PowerShell before running:</p>
+            <pre><code>Get-FileHash .\SWARA-Setup.exe -Algorithm SHA256</code></pre>
+          </div>
+          <div class="card">
+            <h3>macOS &amp; Linux</h3>
+            <p style="margin-bottom:0.8rem;">Compare local hashes against <code>SHA256SUMS</code>:</p>
+            <pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+          </div>
+          <div class="card">
+            <h3>Build from Source</h3>
+            <p style="margin-bottom:0.8rem;">Compile directly on Windows 11, macOS, or Linux using Cargo:</p>
+            <pre><code>cargo build --release --locked --package swara</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>SWARA — Every Sound. One Universe.</span>
+        <span><a href="../privacy/">Privacy</a> · <a href="../licenses/">Licenses &amp; Attribution</a> · <a href="../docs/">Docs</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

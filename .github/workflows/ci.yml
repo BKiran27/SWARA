@@ -7,12 +7,14 @@ on:
     branches: [main]
     paths-ignore:
       - "**/*.md"
+      - "website/**"
       - .github/ISSUE_TEMPLATE/**
       - .github/triage/**
       - .github/labeler.yml
   pull_request:
     paths-ignore:
       - "**/*.md"
+      - "website/**"
       - .github/ISSUE_TEMPLATE/**
       - .github/triage/**
       - .github/labeler.yml

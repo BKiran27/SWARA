@@ -173,7 +173,7 @@ jobs:
             commit -q -m "upgpkg: swara-nightly-bin ${NUMBER//-/.}-1"
           git push origin HEAD:master
 
-  # sonora-nightly in nolight132/homebrew-tap follows the nightly disk image, whose name never
+  # swara-nightly in BKiran27/homebrew-tap follows the nightly disk image, whose name never
   # changes, so only its version and checksum move. It needs TAP_DEPLOY_KEY, a deploy key with
   # write access to the tap.
   tap:
@@ -199,12 +199,12 @@ jobs:
             > ~/.ssh/known_hosts
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/tap -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
 
-          git clone -q git@github.com:nolight132/homebrew-tap.git tap
+          git clone -q git@github.com:BKiran27/homebrew-tap.git tap
           cd tap
           sed -i \
             -e "s/^  version \".*\"$/  version \"$NUMBER\"/" \
             -e "s/^  sha256 \".*\"$/  sha256 \"$sum\"/" \
-            Casks/sonora-nightly.rb
+            Casks/swara-nightly.rb
           if git diff --quiet; then
             echo "::notice::the cask is already at $NUMBER"
             exit 0
@@ -213,5 +213,5 @@ jobs:
           git \
             -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -am "chore(sonora-nightly): update to $NUMBER"
+            commit -q -am "chore(swara-nightly): update to $NUMBER"
           git push origin HEAD:main

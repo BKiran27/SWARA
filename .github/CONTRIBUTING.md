@@ -1,7 +1,7 @@
 # Contributing to SWARA
 
-Before you build a feature, read the [vision](https://sonorahq.org/docs/vision) and the
-[roadmap](https://sonorahq.org/docs/roadmap). When unsure, please open an issue first.
+Before you build a feature, read the [vision](https://bkiran27.github.io/SWARA/about/) and the
+[roadmap](https://github.com/BKiran27/SWARA/blob/main/docs/ROADMAP.md). When unsure, please open an issue first.
 We hate closing pull requests for changes that don't align with the vision as much as
 you do.
 

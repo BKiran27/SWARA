@@ -7,8 +7,8 @@ body:
     attributes:
       value: |
         A log turns a bug report into a fix. SWARA writes one to
-        `~/.local/state/sonora/swara.log` on Linux, `~/Library/Caches/sonora/swara.log` on macOS
-        and `%LOCALAPPDATA%\sonora\swara.log` on Windows. Reproduce the problem first, then attach
+        `~/.local/state/swara/swara.log` on Linux, `~/Library/Caches/swara/swara.log` on macOS
+        and `%LOCALAPPDATA%\swara\swara.log` on Windows. Reproduce the problem first, then attach
         the tail of that file. `SWARA_LOG=debug` on the command line makes it more detailed.
 
   - type: textarea
