@@ -17,13 +17,13 @@ use crate::shared::row_button::RowButton as _;
 /// How large the app icon stands, in covers.
 const MARK_TILE: f32 = 0.5;
 /// The app icon as this platform shows it, registered by the binary's asset source.
-const APP_ICON: &str = "brand/sonora.svg";
+const APP_ICON: &str = "brand/swara.svg";
 /// How large a team member's avatar draws, as a share of a list thumbnail.
 const AVATAR: f32 = 1.2;
 const LICENSE_URL: &str = "https://www.gnu.org/licenses/gpl-3.0.html";
-const SOURCE_URL: &str = "https://github.com/sonorahq/sonora";
-const CONTRIBUTORS_URL: &str = "https://github.com/sonorahq/sonora/graphs/contributors";
-const AI_URL: &str = "https://sonorahq.org/docs/ai";
+const SOURCE_URL: &str = "https://github.com/BKiran27/SWARA";
+const CONTRIBUTORS_URL: &str = "https://github.com/BKiran27/SWARA/graphs/contributors";
+const AI_URL: &str = "https://github.com/BKiran27/SWARA/blob/main/docs/ARCHITECTURE.md";
 /// How many faces stand for the contributors outside the team.
 const FACES: usize = 6;
 /// How large a face in the stack of other contributors draws, as a share of a list thumbnail.
@@ -67,7 +67,8 @@ macro_rules! member {
     };
 }
 
-const MEMBERS: [Member; 5] = [
+const MEMBERS: [Member; 6] = [
+    member!("BKiran27", Role::LeadMaintainer),
     member!("nolight132", Role::LeadMaintainer),
     member!("zxsleebu", Role::Maintainer),
     member!("fx-got", Role::Maintainer),
@@ -415,7 +416,7 @@ fn others(contributors: &Contributors, cx: &Context<SettingsView>) -> Option<imp
 /// Notepad on Windows refuses a file that Sonora still writes to, so the button opens a copy.
 /// `File::open` shares write access, and `fs::copy` documents no share mode.
 fn snapshot(log: &Path) -> io::Result<PathBuf> {
-    let copy = log.with_file_name("sonora.copy.log");
+    let copy = log.with_file_name("swara.copy.log");
     io::copy(&mut File::open(log)?, &mut File::create(&copy)?)?;
     Ok(copy)
 }

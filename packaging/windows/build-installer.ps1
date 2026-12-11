@@ -1,6 +1,6 @@
 param(
     [string]$Version = "0.0.0",
-    [string]$Executable = "target/release/sonora.exe",
+    [string]$Executable = "target/release/swara.exe",
     [string]$Output = "dist"
 )
 
@@ -18,11 +18,13 @@ if (-not $iscc) {
     throw "Inno Setup 6 is not installed"
 }
 
-$env:SONORA_VERSION = $Version.TrimStart("v")
-$env:SONORA_EXE = $source.Path
-$env:SONORA_DIST = (Resolve-Path $outputPath).Path
+$env:SWARA_VERSION = $Version.TrimStart("v")
+$env:SWARA_EXE = $source.Path
+$env:SWARA_DIST = (Resolve-Path $outputPath).Path
+if (-not $env:SWARA_ARCH) { $env:SWARA_ARCH = "x64compatible" }
+if (-not $env:SWARA_SETUP) { $env:SWARA_SETUP = "SWARA-Setup" }
 
-& $iscc (Join-Path $PSScriptRoot "sonora.iss")
+& $iscc (Join-Path $PSScriptRoot "swara.iss")
 if ($LASTEXITCODE -ne 0) {
     throw "Inno Setup failed with exit code $LASTEXITCODE"
 }

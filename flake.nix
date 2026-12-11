@@ -47,7 +47,7 @@
       soloistRuntime =
         pkgs:
         lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-          SONORA_SOLOIST_LAUNCHER = pkgs.writeShellScript "sonora-soloist" ''
+          SWARA_SOLOIST_LAUNCHER = pkgs.writeShellScript "swara-soloist" ''
             # Supply client.conf for Soloist's preflight when there are no host overrides.
             if [[ $HOME && ! -v PIPEWIRE_CONFIG_DIR && ! -v PIPEWIRE_CONFIG_PREFIX && ! -v PIPEWIRE_CONFIG_NAME ]]; then
               for config in "''${XDG_CONFIG_HOME:-$HOME/.config}"/pipewire/{client.conf,client.conf.d/*.conf} \
@@ -155,7 +155,7 @@
           );
 
           alsaPluginDirectory = pkgs.symlinkJoin {
-            name = "sonora-alsa-plugins";
+            name = "swara-alsa-plugins";
             paths = [
               "${pkgs.pipewire}/lib/alsa-lib"
               "${pkgs.alsa-plugins}/lib/alsa-lib"
@@ -173,8 +173,8 @@
             patchelf \
               --set-interpreter "${pkgs.stdenv.cc.bintools.dynamicLinker}" \
               --add-rpath "${lib.makeLibraryPath (runtimeLibraries ++ [ pkgs.stdenv.cc.cc.lib ])}" \
-              "$out/bin/sonora"
-            wrapProgram "$out/bin/sonora" \
+              "$out/bin/swara"
+            wrapProgram "$out/bin/swara" \
               --set ALSA_PLUGIN_DIR ${alsaPluginDirectory} \
               --prefix GIO_EXTRA_MODULES : ${pkgs.glib-networking}/lib/gio/modules \
               --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : ${gstPluginPath} \
@@ -210,14 +210,14 @@
           commonArgs = {
             inherit src;
             inherit cargoVendorDir;
-            pname = "sonora";
+            pname = "swara";
             version = cargoVersion;
             strictDeps = true;
             doCheck = false;
             # The Nix Apple SDK has no Metal compiler, so on macOS gpui compiles its shaders at launch
             # instead of reaching for Xcode at build time.
             cargoExtraArgs =
-              "--locked --package sonora"
+              "--locked --package swara"
               + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin " --features runtime-shaders";
 
             nativeBuildInputs =
@@ -266,7 +266,7 @@
 
           # Compiles the checked-out tree. On the `nightly` branch it takes the nightly's version, commit
           # and update channel, which the app reads at compile time.
-          sonora = craneLib.buildPackage (
+          swara = craneLib.buildPackage (
             commonArgs
             // {
               inherit cargoArtifacts;
@@ -276,52 +276,52 @@
               env =
                 soloistRuntime pkgs
                 // lib.optionalAttrs (nightly ? version) {
-                  SONORA_VERSION = nightly.version;
-                  SONORA_CHANNEL = "nightly";
+                  SWARA_VERSION = nightly.version;
+                  SWARA_CHANNEL = "nightly";
                 }
                 // lib.optionalAttrs (nightly ? commit) {
-                  SONORA_COMMIT = nightly.commit;
+                  SWARA_COMMIT = nightly.commit;
                 };
 
               installPhase = ''
                 runHook preInstall
 
-                install -Dm755 target/release/sonora "$out/bin/sonora"
+                install -Dm755 target/release/swara "$out/bin/swara"
                 ${
                   if pkgs.stdenv.hostPlatform.isDarwin then
                     ''
-                      install -Dm755 target/release/sonora "$out/Applications/Sonora.app/Contents/MacOS/sonora"
-                      install -Dm444 "$src/assets/macos/sonora.icns" \
-                        "$out/Applications/Sonora.app/Contents/Resources/sonora.icns"
+                      install -Dm755 target/release/swara "$out/Applications/SWARA.app/Contents/MacOS/swara"
+                      install -Dm444 "$src/assets/macos/swara.icns" \
+                        "$out/Applications/SWARA.app/Contents/Resources/swara.icns"
                       install -Dm444 "$src/assets/macos/Assets.car" \
-                        "$out/Applications/Sonora.app/Contents/Resources/Assets.car"
+                        "$out/Applications/SWARA.app/Contents/Resources/Assets.car"
 
                       sed \
                         "s/@VERSION@/$version/g" \
                         "$src/assets/macos/Info.plist" \
-                        > "$out/Applications/Sonora.app/Contents/Info.plist"
+                        > "$out/Applications/SWARA.app/Contents/Info.plist"
 
-                      LICENSE_DIR="$out/Applications/Sonora.app/Contents/Resources"
+                      LICENSE_DIR="$out/Applications/SWARA.app/Contents/Resources"
                     ''
                   else
                     ''
-                      install -Dm444 "$src/assets/linux/sonora.desktop" \
-                        "$out/share/applications/sonora.desktop"
-                      install -Dm444 "$src/assets/linux/sonora.svg" \
-                        "$out/share/icons/hicolor/scalable/apps/sonora.svg"
-                      for icon in "$src"/assets/linux/icons/hicolor/*/apps/sonora.png; do
+                      install -Dm444 "$src/assets/linux/swara.desktop" \
+                        "$out/share/applications/swara.desktop"
+                      install -Dm444 "$src/assets/linux/swara.svg" \
+                        "$out/share/icons/hicolor/scalable/apps/swara.svg"
+                      for icon in "$src"/assets/linux/icons/hicolor/*/apps/swara.png; do
                         size="$(basename "$(dirname "$(dirname "$icon")")")"
                         install -Dm444 "$icon" \
-                          "$out/share/icons/hicolor/$size/apps/sonora.png"
+                          "$out/share/icons/hicolor/$size/apps/swara.png"
                       done
 
-                      LICENSE_DIR="$out/share/licenses/sonora"
+                      LICENSE_DIR="$out/share/licenses/swara"
                     ''
                 }
                 install -Dm444 "$src/COPYING" "$LICENSE_DIR/LICENSE"
                 install -Dm444 "$src/docs/THIRD-PARTY.md" "$LICENSE_DIR/THIRD-PARTY.md"
                 install -Dm444 "$src/assets/fonts/LICENSE.txt" \
-                  "$LICENSE_DIR/sonora/LICENSE.Inter"
+                  "$LICENSE_DIR/swara/LICENSE.Inter"
                 for licence in "$src/assets/icons"/*/LICENSE; do
                   pack="$(basename "$(dirname "$licence")")"
                   install -Dm444 "$licence" \
@@ -331,10 +331,10 @@
                   "$LICENSE_DIR/icons/LICENSE"
 
                 ${lib.optionalString (pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform) ''
-                  installShellCompletion --cmd sonora \
-                    --bash <("$out/bin/sonora" completions bash) \
-                    --zsh <("$out/bin/sonora" completions zsh) \
-                    --fish <("$out/bin/sonora" completions fish)
+                  installShellCompletion --cmd swara \
+                    --bash <("$out/bin/swara" completions bash) \
+                    --zsh <("$out/bin/swara" completions zsh) \
+                    --fish <("$out/bin/swara" completions fish)
                 ''}
                 runHook postInstall
               '';
@@ -347,7 +347,7 @@
 
           meta = {
             description = "A native, familiar music streaming client";
-            mainProgram = "sonora";
+            mainProgram = "swara";
             license = with lib.licenses; [
               gpl3Plus
               ofl
@@ -357,11 +357,11 @@
           };
 
         in
-        # The flake ref picks the channel: `github:sonorahq/sonora/stable` is the latest release,
-        # `github:sonorahq/sonora/nightly` the nightly and `github:sonorahq/sonora` main.
+        # The flake ref picks the channel: `github:BKiran27/SWARA/stable` is the latest release,
+        # `github:BKiran27/SWARA/nightly` the nightly and `github:BKiran27/SWARA` main.
         {
-          inherit sonora;
-          default = sonora;
+          inherit swara;
+          default = swara;
         }
       );
 
@@ -467,7 +467,7 @@
       );
 
       overlays.default = final: _prev: {
-        sonora = self.packages.${final.stdenv.hostPlatform.system}.default;
+        swara = self.packages.${final.stdenv.hostPlatform.system}.default;
       };
 
       homeManagerModules = {
@@ -475,9 +475,9 @@
           { pkgs, lib, ... }:
           {
             imports = [ ./packaging/nix/home-manager.nix ];
-            programs.sonora.package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            programs.swara.package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
           };
-        sonora = self.homeManagerModules.default;
+        swara = self.homeManagerModules.default;
       };
 
       homeModules = self.homeManagerModules;
@@ -487,9 +487,9 @@
           { pkgs, lib, ... }:
           {
             imports = [ ./packaging/nix/nixos.nix ];
-            programs.sonora.package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            programs.swara.package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.default;
           };
-        sonora = self.nixosModules.default;
+        swara = self.nixosModules.default;
       };
     };
 }

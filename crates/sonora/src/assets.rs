@@ -15,26 +15,26 @@ macro_rules! artwork {
 }
 
 /// Where About asks for the app icon, and the icon this platform shows for the app.
-const APP_ICON: &str = "brand/sonora.svg";
+const APP_ICON: &str = "brand/swara.svg";
 #[cfg(target_os = "macos")]
-const APP_ICON_SVG: &[u8] = artwork!("macos/sonora.svg");
+const APP_ICON_SVG: &[u8] = artwork!("macos/swara.svg");
 #[cfg(target_os = "windows")]
-const APP_ICON_SVG: &[u8] = artwork!("windows/sonora.svg");
+const APP_ICON_SVG: &[u8] = artwork!("windows/swara.svg");
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
-const APP_ICON_SVG: &[u8] = artwork!("linux/sonora.svg");
+const APP_ICON_SVG: &[u8] = artwork!("linux/swara.svg");
 
 /// RGBA icon sizes shared by X11 windows and status notifier pixmaps.
 #[cfg(target_os = "linux")]
 pub const LINUX_ICONS: &[(u32, &[u8])] = &[
-    (16, artwork!("linux/icons/hicolor/16x16/apps/sonora.png")),
-    (22, artwork!("linux/icons/hicolor/22x22/apps/sonora.png")),
-    (24, artwork!("linux/icons/hicolor/24x24/apps/sonora.png")),
-    (32, artwork!("linux/icons/hicolor/32x32/apps/sonora.png")),
-    (48, artwork!("linux/icons/hicolor/48x48/apps/sonora.png")),
-    (64, artwork!("linux/icons/hicolor/64x64/apps/sonora.png")),
-    (128, artwork!("linux/icons/hicolor/128x128/apps/sonora.png")),
-    (256, artwork!("linux/icons/hicolor/256x256/apps/sonora.png")),
-    (512, artwork!("linux/icons/hicolor/512x512/apps/sonora.png")),
+    (16, artwork!("linux/icons/hicolor/16x16/apps/swara.png")),
+    (22, artwork!("linux/icons/hicolor/22x22/apps/swara.png")),
+    (24, artwork!("linux/icons/hicolor/24x24/apps/swara.png")),
+    (32, artwork!("linux/icons/hicolor/32x32/apps/swara.png")),
+    (48, artwork!("linux/icons/hicolor/48x48/apps/swara.png")),
+    (64, artwork!("linux/icons/hicolor/64x64/apps/swara.png")),
+    (128, artwork!("linux/icons/hicolor/128x128/apps/swara.png")),
+    (256, artwork!("linux/icons/hicolor/256x256/apps/swara.png")),
+    (512, artwork!("linux/icons/hicolor/512x512/apps/swara.png")),
 ];
 
 /// Embedded fonts and platform artwork exposed to GPUI alongside the active icon pack.
@@ -81,7 +81,7 @@ impl AssetSource for Assets {
 /// Matches the installed desktop file for launcher icons and window grouping on Linux.
 pub fn app_id() -> &'static str {
     match cfg!(target_os = "linux") && std::path::Path::new("/.flatpak-info").exists() {
-        true => "io.github.nolight132.sonora",
-        false => "sonora",
+        true => "io.github.bkiran27.swara",
+        false => "swara",
     }
 }

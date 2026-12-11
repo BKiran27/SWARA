@@ -12,8 +12,8 @@ use tokio::sync::mpsc;
 use super::{BUS_NAME, Command, DISPLAY_NAME};
 use crate::{PlaybackState, Repeat, Shelf, Sonora};
 
-/// The desktop entry a native install ships, `sonora.desktop`.
-const DESKTOP_ENTRY: &str = "sonora";
+/// The desktop entry a native install ships, `swara.desktop`.
+const DESKTOP_ENTRY: &str = "swara";
 
 /// A change to publish on the MPRIS player, applied in the order it was sent.
 enum Update {
@@ -237,7 +237,7 @@ fn track_id(track: &Track) -> TrackId {
         Some(id) => id.to_string().hash(&mut hasher),
         None => track.name.hash(&mut hasher),
     }
-    TrackId::try_from(format!("/app/sonora/track/t{:016x}", hasher.finish()))
+    TrackId::try_from(format!("/app/swara/track/t{:016x}", hasher.finish()))
         .unwrap_or(TrackId::NO_TRACK)
 }
 

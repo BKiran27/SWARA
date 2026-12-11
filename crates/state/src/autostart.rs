@@ -5,7 +5,7 @@ use crate::{AppSettings, Io, Outcome, Toasts};
 
 /// The name Sonora's entry goes by in the Windows Run key.
 #[cfg(target_os = "windows")]
-const RUN_VALUE: &str = "Sonora";
+const RUN_VALUE: &str = "SWARA";
 /// Where Windows looks for the programs to start at login.
 #[cfg(target_os = "windows")]
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -13,9 +13,9 @@ const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 #[cfg(target_os = "windows")]
 const APPROVED_KEY: &str =
     r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
-/// The line that marks a desktop entry as one Sonora wrote, so only that one is ever removed.
+/// The line that marks a desktop entry as one SWARA wrote, so only that one is ever removed.
 #[cfg(not(any(target_os = "windows", target_os = "macos")))]
-const MARKER: &str = "X-Sonora-Autostart=true";
+const MARKER: &str = "X-SWARA-Autostart=true";
 
 /// Keeps the system's launch-at-login entry in step with `AppSettings::launch_at_login`. Each
 /// launch applies the setting once: on writes the entry again, so it follows Sonora to wherever an
@@ -155,7 +155,7 @@ fn entry(on: bool) -> Result<()> {
     let path = dirs::config_dir()
         .context("no config folder")?
         .join("autostart")
-        .join("sonora.desktop");
+        .join("swara.desktop");
     if !on {
         return remove_ours(&path);
     }
@@ -164,11 +164,11 @@ fn entry(on: bool) -> Result<()> {
         .map_or_else(|| std::env::current_exe().map(launcher), Ok)
         .context("cannot find the running program")?;
     let file = format!(
-        "[Desktop Entry]\nType=Application\nName=Sonora\nIcon=sonora\nExec={}\n\
+        "[Desktop Entry]\nType=Application\nName=SWARA\nIcon=swara\nExec={}\n\
          X-GNOME-Autostart-enabled=true\n{MARKER}\n",
         exec_quoted(&program)
     );
-    // the switch turns off after a failed write, so an older entry must not keep starting Sonora
+    // the switch turns off after a failed write, so an older entry must not keep starting SWARA
     write(&path, &file).inspect_err(|_| {
         remove_ours(&path).ok();
     })
@@ -195,7 +195,7 @@ fn remove_ours(path: &std::path::Path) -> Result<()> {
 /// Writes or removes a LaunchAgent that opens Sonora at login.
 #[cfg(target_os = "macos")]
 fn entry(on: bool) -> Result<()> {
-    const LABEL: &str = "dev.nolight.sonora";
+    const LABEL: &str = "io.github.bkiran27.swara";
 
     let path = dirs::home_dir()
         .context("no home folder")?

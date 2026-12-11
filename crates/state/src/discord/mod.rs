@@ -38,9 +38,9 @@ const MUSIC: &str = "Music";
 /// The key of Sonora's icon among the images uploaded to the Discord application, and its
 /// tooltip.
 const SONORA_KEY: &str = "sonora";
-const SONORA: &str = "Sonora";
-/// Where the Sonora button sends a friend who presses it.
-const SONORA_URL: &str = "https://sonorahq.org";
+const SONORA: &str = "SWARA";
+/// Where the SWARA button sends a friend who presses it.
+const SONORA_URL: &str = "https://github.com/BKiran27/SWARA";
 /// How long an uploaded cover is shown before it is uploaded again. The cover server keeps it for
 /// three hours, so a status that runs longer never points at a picture that has gone.
 const UPLOAD_FRESH: Duration = Duration::from_secs(150 * 60);
@@ -861,7 +861,7 @@ fn buttons(
     }
     if settings.discord_sonora_button() {
         buttons.push(Button {
-            label: "Get Sonora".to_string(),
+            label: "Get SWARA".to_string(),
             url: SONORA_URL.to_string(),
         });
     }

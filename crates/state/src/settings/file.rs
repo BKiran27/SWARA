@@ -28,7 +28,7 @@ struct Section {
 const SECTIONS: &[Section] = &[
     Section {
         table: "general",
-        comment: "Language, the first screen and how Sonora sits on the desktop",
+        comment: "Language, the first screen and how SWARA sits on the desktop",
         open: false,
     },
     Section {
@@ -98,7 +98,7 @@ const SECTIONS: &[Section] = &[
     },
     Section {
         table: "sessions",
-        comment: "Sonora Sessions",
+        comment: "SWARA Sessions",
         open: false,
     },
     Section {

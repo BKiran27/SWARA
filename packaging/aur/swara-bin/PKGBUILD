@@ -1,15 +1,15 @@
 # Maintainer: Pavel Olizko <contact@nolight.dev>
 
-# Rendered on every stable release from packaging/aur/sonora-bin/PKGBUILD in github.com/sonorahq/sonora by
+# Rendered on every stable release from packaging/aur/swara-bin/PKGBUILD in github.com/sonorahq/sonora by
 # its release workflow, which overwrites any change made in the AUR repository.
 
-pkgname=sonora-bin
-_pkgname=sonora
+pkgname=swara-bin
+_pkgname=swara
 pkgver=@PKGVER@
 pkgrel=1
-pkgdesc='A native, familiar music streaming client'
+pkgdesc='Every Sound. One Universe. - Native music streaming client'
 arch=('x86_64' 'aarch64')
-url='https://github.com/sonorahq/sonora'
+url='https://github.com/BKiran27/SWARA'
 license=('GPL-3.0-or-later')
 depends=('glibc' 'alsa-lib' 'dbus' 'fontconfig' 'hicolor-icon-theme' 'libxcb'
          'libxkbcommon' 'libxkbcommon-x11' 'vulkan-icd-loader' 'wayland')
@@ -23,8 +23,8 @@ provides=("${_pkgname}=${pkgver}")
 conflicts=("${_pkgname}")
 options=('!strip' '!debug')
 source=("${url}/archive/refs/tags/v${pkgver}/${_pkgname}-${pkgver}.tar.gz")
-source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/sonora-v${pkgver}-x86_64-unknown-linux-gnu")
-source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/sonora-v${pkgver}-aarch64-unknown-linux-gnu")
+source_x86_64=("${_pkgname}-${pkgver}-x86_64::${url}/releases/download/v${pkgver}/swara-v${pkgver}-x86_64-unknown-linux-gnu")
+source_aarch64=("${_pkgname}-${pkgver}-aarch64::${url}/releases/download/v${pkgver}/swara-v${pkgver}-aarch64-unknown-linux-gnu")
 sha256sums=('@SHA256_SOURCE@')
 sha256sums_x86_64=('@SHA256_X86_64@')
 sha256sums_aarch64=('@SHA256_AARCH64@')
@@ -46,16 +46,16 @@ package() {
   install -Dm644 "${srcdir}/completion.fish" \
     "${pkgdir}/usr/share/fish/vendor_completions.d/${_pkgname}.fish"
 
-  install -Dm644 assets/linux/sonora.desktop \
-    "${pkgdir}/usr/share/applications/sonora.desktop"
-  install -Dm644 assets/linux/sonora.svg \
-    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/sonora.svg"
+  install -Dm644 assets/linux/swara.desktop \
+    "${pkgdir}/usr/share/applications/swara.desktop"
+  install -Dm644 assets/linux/swara.svg \
+    "${pkgdir}/usr/share/icons/hicolor/scalable/apps/swara.svg"
 
-  for icon in assets/linux/icons/hicolor/*/apps/sonora.png; do
+  for icon in assets/linux/icons/hicolor/*/apps/swara.png; do
     local size
     size=$(basename "$(dirname "$(dirname "${icon}")")")
     install -Dm644 "${icon}" \
-      "${pkgdir}/usr/share/icons/hicolor/${size}/apps/sonora.png"
+      "${pkgdir}/usr/share/icons/hicolor/${size}/apps/swara.png"
   done
 
   install -Dm644 COPYING "${pkgdir}/usr/share/licenses/${_pkgname}/LICENSE"

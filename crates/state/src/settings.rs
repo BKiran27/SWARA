@@ -3898,7 +3898,7 @@ fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
 fn settings_path() -> PathBuf {
     dirs::config_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("sonora")
+        .join("swara")
         .join("settings.toml")
 }
 
@@ -3907,7 +3907,7 @@ fn warn_unknown(path: &Path, text: &str) {
     let unknown = file::unknown(text);
     if !unknown.is_empty() {
         log::warn!(
-            "settings: {} has keys Sonora does not know, which are ignored: {}",
+            "settings: {} has keys SWARA does not know, which are ignored: {}",
             path.display(),
             unknown.join(", ")
         );

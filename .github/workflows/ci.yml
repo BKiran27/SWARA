@@ -42,7 +42,7 @@ jobs:
     name: ${{ matrix.name }}
     if: >-
       !startsWith(github.head_ref, 'release/') &&
-      !contains(github.event.head_commit.message, 'from sonorahq/release/')
+      !contains(github.event.head_commit.message, 'from BKiran27/release/')
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
@@ -120,7 +120,7 @@ jobs:
     name: clippy on x86_64-pc-windows-msvc
     if: >-
       !startsWith(github.head_ref, 'release/') &&
-      !contains(github.event.head_commit.message, 'from sonorahq/release/')
+      !contains(github.event.head_commit.message, 'from BKiran27/release/')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -156,7 +156,7 @@ jobs:
     name: touches macos
     if: >-
       !startsWith(github.head_ref, 'release/') &&
-      !contains(github.event.head_commit.message, 'from sonorahq/release/')
+      !contains(github.event.head_commit.message, 'from BKiran27/release/')
     runs-on: ubuntu-latest
     outputs:
       macos: ${{ steps.decide.outputs.macos }}
@@ -200,7 +200,7 @@ jobs:
     name: ${{ matrix.target }}
     if: >-
       github.event_name != 'pull_request' &&
-      !contains(github.event.head_commit.message, 'from sonorahq/release/')
+      !contains(github.event.head_commit.message, 'from BKiran27/release/')
     runs-on: ${{ matrix.os }}
     env:
       RUSTC_WRAPPER: sccache
@@ -224,11 +224,11 @@ jobs:
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             arch: x64compatible
-            setup: Sonora-Setup
+            setup: SWARA-Setup
           - target: aarch64-pc-windows-msvc
             os: windows-11-arm
             arch: arm64
-            setup: Sonora-Setup-arm64
+            setup: SWARA-Setup-arm64
     steps:
       - uses: actions/checkout@v7
 
@@ -289,7 +289,7 @@ jobs:
       # repository's quota. release.yml builds nightlies and releases with the full profile.
       - name: build
         run: >-
-          cargo build --release --locked --package sonora --target ${{ matrix.target }} --timings
+          cargo build --release --locked --package swara --target ${{ matrix.target }} --timings
           --config profile.release.lto=false
           --config profile.release.package.music.codegen-units=16
           --config profile.release.package.state.codegen-units=16
@@ -315,8 +315,8 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           case "$RUNNER_OS" in
-            Windows) cp "target/$TARGET/release/sonora.exe" "dist/sonora-${GITHUB_SHA:0:7}-$TARGET.exe" ;;
-            *)       cp "target/$TARGET/release/sonora" "dist/sonora-${GITHUB_SHA:0:7}-$TARGET" ;;
+            Windows) cp "target/$TARGET/release/swara.exe" "dist/swara-${GITHUB_SHA:0:7}-$TARGET.exe" ;;
+            *)       cp "target/$TARGET/release/swara" "dist/swara-${GITHUB_SHA:0:7}-$TARGET" ;;
           esac
 
       - name: install Inno Setup
@@ -329,13 +329,13 @@ jobs:
         shell: pwsh
         env:
           TARGET: ${{ matrix.target }}
-          SONORA_ARCH: ${{ matrix.arch }}
-          SONORA_SETUP: ${{ matrix.setup }}
+          SWARA_ARCH: ${{ matrix.arch }}
+          SWARA_SETUP: ${{ matrix.setup }}
         run: |
-          $env:SONORA_VERSION = "0.0.0"
-          $env:SONORA_EXE = (Resolve-Path "target/$env:TARGET/release/sonora.exe").Path
-          $env:SONORA_DIST = (Resolve-Path "dist").Path
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "packaging/windows/sonora.iss"
+          $env:SWARA_VERSION = "0.0.0"
+          $env:SWARA_EXE = (Resolve-Path "target/$env:TARGET/release/swara.exe").Path
+          $env:SWARA_DIST = (Resolve-Path "dist").Path
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "packaging/windows/swara.iss"
 
       # A convenience binary, not a release artefact: GitHub's artifact service times out often
       # enough that it must not be what turns a green build red.

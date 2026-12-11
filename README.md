@@ -1,271 +1,138 @@
 <div align="center">
 
-<img src="./.github/readme-icon.svg" alt="" width="60" height="60">
+<img src=".github/readme-icon.svg" alt="SWARA" width="112" height="112" />
 
-<h1>Sonora</h1>
+# SWARA
 
-<p align="center">
-  <a href="https://sonorahq.org/changelog">Changelog</a>
-  ·
-  <a href="https://sonorahq.org/docs">Docs</a>
-  ·
-  <a href="https://sonorahq.org/docs/roadmap">Roadmap</a>
-  ·
-  <a href="https://sonorahq.org/faq">FAQ</a>
-</p>
+### Every Sound. One Universe.
 
-[![Build](https://img.shields.io/github/actions/workflow/status/sonorahq/sonora/release.yml?style=flat-square&label=build)](https://github.com/sonorahq/sonora/actions/workflows/release.yml)
-[![License](https://img.shields.io/github/license/sonorahq/sonora?style=flat-square&label=license&cacheSeconds=3600)](./COPYING)
-![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsonora-stats.nolight.dev%2Fcount&query=%24.count&label=Installs&color=blue&style=flat-square)
-\
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/a8N8Tx23rV)
-[![Matrix](https://img.shields.io/badge/Matrix-000000?style=for-the-badge&logo=matrix&logoColor=white)](https://matrix.to/#/#sonora:nolight.dev)
-[![Support us](https://img.shields.io/badge/Support_us-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/R5A72AGYNZ)
+A native, cross-platform desktop music client built with **Rust** and **GPUI**, rebranded and tailored from [Sonora](https://github.com/sonorahq/sonora).
 
-### A native, familiar music streaming client
+[![CI](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml/badge.svg)](https://github.com/BKiran27/SWARA/actions/workflows/ci.yml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPLv3%2B-A78BFA.svg)](./COPYING)
 
-Stream from your favorite services and play local files — all in one **native** app.
 </div>
 
-<div align="center">
-    <table>
-      <tr>
-        <td colspan="2">
-          <img width="1660" height="1030" alt="Fullscreen lyrics of The Emptiness Machine" src="./.github/screenshots/now-playing.png" />
-        </td>
-      </tr>
-      <tr>
-        <td width="50%">
-          <img width="1660" height="1030" alt="The Eternal Blue album with the queue open" src="./.github/screenshots/album.png" />
-        </td>
-        <td width="50%">
-          <img width="1660" height="1030" alt="The Kinokoteikoku artist page with romanized lyrics" src="./.github/screenshots/artist.png" />
-        </td>
-      </tr>
-    </table>
-</div>
-<div align="center">
-    <sub>
-      Adaptive themes are optional. Everything is (or will be) customizable.
-    </sub>
-</div>
+---
 
-> [!IMPORTANT]
-> **Sonora is not a piracy tool.**
->
-> Sonora is not a platform for obtaining or sharing copyrighted material. We will not implement any functions that can be used to export decrypted streams, DRM licenses, content keys, or to convert protected streams into media files.
->
-> Sonora is not designed to circumvent subscriptions or other restrictions put in place by music streaming platforms. If the service demands that you have a valid subscription in order to play back their tracks, so will Sonora.
->
-> Features aimed at ripping, downloading, distributing, or gaining access to protected streaming content are out of scope for the project.
+## Overview
+
+**SWARA** unites cloud streaming services, self-hosted music servers, local audio libraries, synchronized lyrics, parametric equalization, and collaborative playback inside a single fast, native desktop application.
+
+Built around the **SWARA Design System** (`#090B10` deep obsidian background, `#11151D` secondary panels, `#191F2A` elevated surfaces, `#A78BFA` violet primary accent, and `#36DCC0` teal secondary accent), SWARA preserves upstream Sonora's 34-crate Rust workspace architecture while transforming its visual identity, packaging, and documentation.
+
+> [!NOTE]
+> **Unofficial Client & Upstream Attribution:** SWARA is an independent community fork of [sonorahq/sonora](https://github.com/sonorahq/sonora), distributed under GPL-3.0-or-later. It is not affiliated with upstream Sonora or any streaming service. See [docs/LICENSING.md](./docs/LICENSING.md).
+
+## Features
+
+- **Unified Music Sources:** Switch seamlessly between **Spotify**, **Apple Music**, **YouTube Music**, **TIDAL**, **Deezer**, **SoundCloud**, **Jellyfin**, **Plex**, **Subsonic / OpenSubsonic**, and your **Local Music Library**.
+- **Native GPUI Performance:** GPU-accelerated rendering via DirectX/Vulkan/Metal with frosted blur chrome, real-time FFT audio visualizer, and adaptive album-art tinting.
+- **High-Resolution Audio Pipeline:** Gapless playback, playback speed/pitch control, **10-band parametric EQ + AutoEQ profiles**, audio device selection, exclusive/bit-perfect modes where supported, and local M3U/tag management (`lofty`).
+- **Live Synchronized Lyrics:** LRC and TTML support, word-by-word karaoke highlighting, romanized lines, and multi-line background vocals.
+- **SWARA Sessions & Integrations:** Collaborative listening sessions, **Discord Rich Presence**, **Last.fm / ListenBrainz / Libre.fm / Maloja** scrobbling, native media controls (Windows Taskbar ThumbBar & SMTC, macOS Now Playing, Linux MPRIS2), and a full CLI (`swara`).
+- **21 Languages:** Fluent localization across English, German, Spanish, Catalan, French, Italian, Indonesian, Japanese, Korean, Russian, Ukrainian, Polish, Czech, Portuguese (BR/PT), Chinese (Simplified/Traditional), Turkish, Albanian, Vietnamese, and Persian.
+
+## Supported Operating Systems
+
+| OS | Architectures | Status |
+| --- | --- | --- |
+| **Windows 11 / 10** | `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc` | Primary target (`SWARA-Setup.exe` via Inno Setup + portable `.exe`) |
+| **Linux** | `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | AppImage, Flatpak, AUR (`swara-bin`), Nix flake |
+| **macOS 11+** | Universal (`aarch64-apple-darwin` + `x86_64-apple-darwin`) | `.app` / `.dmg` bundle |
 
 ## Installation
 
-### macOS
+Pre-built binaries and installers are produced through GitHub Actions CI/Release workflows (see [Releases](https://github.com/BKiran27/SWARA/releases) once tagged). To build from source on your machine, follow the guides below.
 
-Install with [Brew](https://brew.sh/):
+## Development Setup & Building
 
-```sh
-brew install --cask nolight132/tap/sonora
-```
+### Windows 11 (Primary)
 
-Or install the [disk image](https://github.com/sonorahq/sonora/releases/latest), which updates itself.
-
-### Linux
-
-#### Arch
-
-Install from the AUR with your AUR helper of choice:
-
-```sh
-yay -S sonora-bin
-```
-
-Or:
-
-```sh
-yay -S sonora
-```
-
-#### Flatpak
-
-```sh
-flatpak install --user https://sonorahq.github.io/sonora/sonora.flatpakref
-```
-
-#### Snap
-
-Install from the [Snap Store](https://snapcraft.io/sonora): 
-
-```sh
-sudo snap install sonora
-```
-
-#### AppImage
-
-Download from the [latest release](https://github.com/sonorahq/sonora/releases/latest), make it executable and run
-it:
-
-```sh
-chmod +x sonora-*.AppImage
-./sonora-*.AppImage
-```
-
-#### Other distributions
-
-Some distributions package Sonora themselves. [Repology](https://repology.org/project/sonora/versions) lists them.
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/sonora.svg)](https://repology.org/project/sonora/versions)
-
-### Nix
-
-Pick a channel with the input's ref and install `inputs.sonora.packages.${system}.default`:
-
-```nix
-inputs.sonora.url = "github:sonorahq/sonora/stable";   # the latest release
-inputs.sonora.url = "github:sonorahq/sonora/nightly";  # the nightly
-inputs.sonora.url = "github:sonorahq/sonora";          # main
-```
-
-Every channel is built for x86_64-linux and aarch64-linux and pushed to a binary cache, and `stable` only moves to a
-release once its build is there. Trust the cache and Nix downloads Sonora instead of compiling it:
-
-```nix
-nix.settings = {
-  extra-substituters = [ "https://sonora.cachix.org" ];
-  extra-trusted-public-keys = [ "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=" ];
-};
-```
-
-Building from source on macOS needs Xcode added to the Nix store, because the shaders compile with Apple's Metal compiler.
-
-Configuration with NixOS or Home Manager is provided by the module under `programs.sonora`.
-
-```nix
-{ inputs, ... }: {
-  imports = [ inputs.sonora.nixosModules.default ]; # NixOS
-  # imports = [ inputs.sonora.homeModules.default ]; # Home Manager
-  programs.sonora = {
-    enable = true;
-    settings = {
-      general.provider = "youtube";
-      playback.gapless = true;
-      appearance.theme = "dark";
-    };
-  };
-}
-```
-
-### Windows
-
-#### WinGet
-
-Install with [WinGet](https://github.com/microsoft/winget-cli), which comes with Windows 10 and 11:
+1. Install **Visual Studio 2022 Build Tools** with the **Desktop development with C++** workload (MSVC v143+ `link.exe`/`cl.exe` + Windows 11 SDK).
+2. Install **Rust** (`winget install Rustlang.Rustup`). The pinned toolchain (`1.100.0`) in [`rust-toolchain.toml`](./rust-toolchain.toml) is picked up automatically.
+3. Run inside **Developer PowerShell for VS 2022**:
 
 ```powershell
-winget install SonoraHQ.Sonora
+git clone https://github.com/BKiran27/SWARA.git
+cd SWARA
+cargo test --workspace --locked
+cargo build --release --locked --package swara
 ```
 
-#### Installer
+Detailed Windows setup & Inno Setup installer instructions: **[docs/WINDOWS_SETUP.md](./docs/WINDOWS_SETUP.md)**.  
+Linux & macOS instructions: **[docs/BUILD.md](./docs/BUILD.md)**.
 
-Download and run the [installer](https://github.com/sonorahq/sonora/releases/latest/download/Sonora-Setup.exe),
-or the [ARM installer](https://github.com/sonorahq/sonora/releases/latest/download/Sonora-Setup-arm64.exe)
-on Windows on ARM.
+## Configuration & Troubleshooting
 
-#### Portable
+- **Settings file:**
+  - Windows: `%APPDATA%\swara\settings.toml`
+  - Linux: `~/.config/swara/settings.toml`
+  - macOS: `~/Library/Application Support/swara/settings.toml`
+- **Log file (`SWARA_LOG=debug` for verbose logs):**
+  - Windows: `%LOCALAPPDATA%\swara\swara.log`
+  - Linux: `~/.local/state/swara/swara.log`
+  - macOS: `~/Library/Caches/swara/swara.log`
+- **URL Scheme:** SWARA handles `swara://` (plus `spotify:`, `deezer:`, `tidal:`, and legacy `sonora://` links for backwards compatibility).
+- **Audio / Renderer issues:** Set `SWARA_BLUR=0` if GPU backdrop blur causes issues on older drivers. See [docs/PROVIDERS.md](./docs/PROVIDERS.md) for provider authentication details.
 
-Download the latest `windows-msvc.exe` for your architecture from [Releases](https://github.com/sonorahq/sonora/releases/latest).
+## Documentation
 
-### Nightly
+- [Architecture Overview](./docs/ARCHITECTURE.md)
+- [Cross-Platform Build Guide](./docs/BUILD.md)
+- [Windows 11 Build & Installer Setup](./docs/WINDOWS_SETUP.md)
+- [Music Providers & Integrations](./docs/PROVIDERS.md)
+- [Licensing & GPL-3.0 Attribution](./docs/LICENSING.md)
+- [Roadmap](./docs/ROADMAP.md)
+- [Privacy Disclosures](./docs/PRIVACY.md)
+- [Third-Party Licenses](./docs/THIRD-PARTY.md)
 
-[Nightly builds](https://github.com/sonorahq/sonora/releases/tag/nightly-build) are available.
+## Localization
 
-```sh
-brew install --cask nolight132/tap/sonora-nightly
-yay -S sonora-nightly-bin
-nix run github:sonorahq/sonora/nightly
-```
-
-## Community
-
-Feel free to join our [Discord](https://discord.gg/a8N8Tx23rV) server and [Matrix](https://matrix.to/#/#sonora:nolight.dev) space.
-Discord is the primary one, but we do have a Matrix bridge.
-
-## Translations
+SWARA ships with Fluent translations across 21 languages:
 
 <!-- i18n:start -->
 
 | Language | Translated | Coverage |
 | --- | --- | --- |
-| English (`en-US`) | 1665/1665 | 100% |
-| Deutsch (`de`) | 1441/1665 | 87% |
-| Español (`es`) | 1479/1665 | 89% |
-| Català (`ca`) | 1448/1665 | 87% |
-| Français (`fr`) | 1415/1665 | 85% |
-| Italiano (`it`) | 1415/1665 | 85% |
-| Bahasa Indonesia (`id`) | 1600/1665 | 96% |
-| 日本語 (`ja`) | 1415/1665 | 85% |
-| 한국어 (`ko`) | 1665/1665 | 100% |
-| Русский (`ru`) | 1473/1665 | 88% |
-| Українська (`uk`) | 1434/1665 | 86% |
-| Polski (`pl`) | 1415/1665 | 85% |
-| Čeština (`cs`) | 1516/1665 | 91% |
-| Português (Brasil) (`pt-BR`) | 1415/1665 | 85% |
-| Português (Portugal) (`pt-PT`) | 1415/1665 | 85% |
-| 简体中文 (`zh-CN`) | 1415/1665 | 85% |
-| 繁體中文 (`zh-TW`) | 1600/1665 | 96% |
-| Türkçe (`tr`) | 1415/1665 | 85% |
-| Shqip (`sq`) | 1415/1665 | 85% |
-| Tiếng Việt (`vi`) | 1415/1665 | 85% |
-| فارسی (`fa`) | 1512/1665 | 91% |
+| English (`en-US`) | 1684/1684 | 100% |
+| Deutsch (`de`) | 1441/1684 | 86% |
+| Español (`es`) | 1479/1684 | 88% |
+| Català (`ca`) | 1448/1684 | 86% |
+| Français (`fr`) | 1415/1684 | 84% |
+| Italiano (`it`) | 1415/1684 | 84% |
+| Bahasa Indonesia (`id`) | 1600/1684 | 95% |
+| 日本語 (`ja`) | 1415/1684 | 84% |
+| 한국어 (`ko`) | 1665/1684 | 99% |
+| Русский (`ru`) | 1485/1684 | 88% |
+| Українська (`uk`) | 1434/1684 | 85% |
+| Polski (`pl`) | 1415/1684 | 84% |
+| Čeština (`cs`) | 1516/1684 | 90% |
+| Português (Brasil) (`pt-BR`) | 1415/1684 | 84% |
+| Português (Portugal) (`pt-PT`) | 1415/1684 | 84% |
+| 简体中文 (`zh-CN`) | 1415/1684 | 84% |
+| 繁體中文 (`zh-TW`) | 1600/1684 | 95% |
+| Türkçe (`tr`) | 1415/1684 | 84% |
+| Shqip (`sq`) | 1415/1684 | 84% |
+| Tiếng Việt (`vi`) | 1415/1684 | 84% |
+| فارسی (`fa`) | 1512/1684 | 90% |
 
 <!-- i18n:end -->
 
-## Star History
+## Contributing
 
-<a href="https://www.star-history.com/?repos=sonorahq%2Fsonora&type=date&logscale=&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=sonorahq/sonora&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=sonorahq/sonora&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=sonorahq/sonora&type=date&legend=top-left" />
- </picture>
-</a>
+Contributions are welcome under GPL-3.0-or-later! Please read [`AGENTS.md`](./AGENTS.md) and [`.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md) before opening a pull request, and run:
 
-## Credits
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --locked
+```
 
-Sonora is built with the help of some incredible open-source projects, including:
+## License & Attribution
 
-- [Zed](https://github.com/zed-industries/zed) — a wonderful editor (~~ab~~)used by all core team members. Conveniently provides `gpui` — their native Rust rendering stack.
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp) — certain YouTube ideas implemented in [ytmusic-rs](https://github.com/sonorahq/ytmusic-rs) :)
+SWARA is licensed under the **GNU General Public License v3.0 or later ([`COPYING`](./COPYING))**.
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by
-[SignPath Foundation](https://signpath.org).
-
-The Windows executable and installer are built by GitHub Actions from this repository and signed
-through SignPath. The macOS app and disk image are built the same way, signed with Sonora's
-Developer ID certificate and notarized by Apple.
-
-- Reviewers: members of sonorahq
-- Approvers: [@nolight132](https://github.com/nolight132)
-
-What Sonora sends over the network, and to whom, is described in the
-[privacy policy](docs/PRIVACY.md).
-
-## License
-
-Copyright (C) 2026 Sonora Contributors.
-
-Sonora is free software, released under the [GNU General Public License version
-3 or later](COPYING).
-
-Sonora is an unofficial client.
-
-The binary also embeds the [Inter](https://github.com/rsms/inter) typeface (SIL
-Open Font License 1.1) and four interchangeable icon sets:
-[Lucide](https://lucide.dev) (ISC), [Iconoir](https://iconoir.com) (MIT),
-[Remix Icon](https://remixicon.com) 4.8.0 (Apache 2.0) and the
-[Solar](https://www.figma.com/community/file/1166831539721848736) Linear set
-(CC BY 4.0, by 480 Design). Each pack keeps its licence beside its files in
-`assets/icons`. [`docs/THIRD-PARTY.md`](docs/THIRD-PARTY.md) lists every bundled dependency.
+- **SWARA** — Copyright © 2026 BKiran27 & SWARA Contributors (<https://github.com/BKiran27/SWARA>)
+- **Based on Sonora** — Copyright © 2026 Sonora Contributors (<https://github.com/sonorahq/sonora>)
+- Bundled fonts (`Inter`, `Vazirmatn`) are licensed under SIL OFL 1.1 (`assets/fonts/LICENSE.txt`); icon sets are licensed under their respective open licenses (`assets/icons/LICENSE`).

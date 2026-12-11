@@ -7,11 +7,11 @@ use storage::Database;
 
 use crate::{Io, Session, SessionEvent, join, version};
 
-const ENDPOINT: &str = "https://sonora-stats.nolight.dev/install";
+const ENDPOINT: Option<&str> = option_env!("SWARA_USAGE_ENDPOINT");
 const AGENT: &str = concat!(
-    "sonora/",
+    "swara/",
     env!("CARGO_PKG_VERSION"),
-    " (https://github.com/sonorahq/sonora)"
+    " (https://github.com/BKiran27/SWARA)"
 );
 const REPORTED: &str = "reported_usage";
 const LOGGED_IN: &str = "logged_in_once";
@@ -113,7 +113,7 @@ impl Usage {
     }
 
     pub fn asking(&self) -> bool {
-        self.loaded && !self.settled && !self.logged_in
+        ENDPOINT.is_some() && self.loaded && !self.settled && !self.logged_in
     }
 
     pub fn consented(&self) -> bool {
@@ -201,7 +201,10 @@ impl Usage {
 }
 
 async fn send(http: &reqwest::Client) -> Result<()> {
-    http.post(ENDPOINT)
+    let Some(endpoint) = ENDPOINT else {
+        return Ok(());
+    };
+    http.post(endpoint)
         .header(reqwest::header::USER_AGENT, AGENT)
         .timeout(PATIENCE)
         .json(&serde_json::json!({ "version": version(), "os": std::env::consts::OS }))

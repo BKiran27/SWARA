@@ -33,7 +33,7 @@ const SEGMENT_RULE: Pixels = px(1.);
 const HISTORY_GAP: Rems = Rems(0.25);
 /// The branch a debug build was compiled from, as `build.rs` found it, or `None` when it found none.
 /// An empty `SONORA_BRANCH` set for the build reaches rustc as it is, so it counts as none.
-const BRANCH: Option<&str> = match option_env!("SONORA_BRANCH") {
+const BRANCH: Option<&str> = match option_env!("SWARA_BRANCH") {
     Some(branch) if !branch.is_empty() => Some(branch),
     _ => None,
 };
@@ -721,7 +721,7 @@ fn traffic_lights_inset(settings: &AppSettings, height: Pixels) -> Option<Pixels
 fn dev_badge_shown() -> bool {
     static SHOWN: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     cfg!(debug_assertions)
-        && *SHOWN.get_or_init(|| std::env::var("SONORA_DEV_BADGE").as_deref() != Ok("0"))
+        && *SHOWN.get_or_init(|| std::env::var("SWARA_DEV_BADGE").as_deref() != Ok("0"))
 }
 
 /// The tag a debug build carries in its title bar, so it is never mistaken for a release. It names

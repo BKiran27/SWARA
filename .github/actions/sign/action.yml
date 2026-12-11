@@ -1,6 +1,6 @@
 name: sign through SignPath
 description: >
-  Uploads one Windows executable, has SignPath sign it with Sonora's Authenticode certificate and
+  Uploads one Windows executable, has SignPath sign it with SWARA's Authenticode certificate and
   puts the signed copy back at the same path. Waits for the request, so a policy with manual
   approval holds the job until someone approves it.
 

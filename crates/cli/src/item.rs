@@ -7,6 +7,9 @@ pub fn is_address(item: &str) -> bool {
         && (item.contains("://")
             || item.starts_with("spotify:")
             || item
+                .get(.."swara:".len())
+                .is_some_and(|scheme| scheme.eq_ignore_ascii_case("swara:"))
+            || item
                 .get(.."sonora:".len())
                 .is_some_and(|scheme| scheme.eq_ignore_ascii_case("sonora:")))
 }
@@ -80,10 +83,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_bare_sonora_link_is_an_address() {
+    fn a_bare_swara_link_is_an_address() {
+        assert!(is_address("swara:"));
+        assert!(is_address("SWARA:"));
+        assert!(is_address("swara://"));
         assert!(is_address("sonora:"));
         assert!(is_address("SONORA:"));
         assert!(is_address("sonora://"));
+        assert!(!is_address("/music/swara:"));
         assert!(!is_address("/music/sonora:"));
     }
 

@@ -79,7 +79,7 @@ impl Links {
         self.following = None;
         self.waiting = None;
         if let Some(address) = link::address(text).filter(|address| {
-            address.scheme() == "sonora"
+            matches!(address.scheme(), "swara" | "sonora")
                 && address
                     .host_str()
                     .is_some_and(|host| host.eq_ignore_ascii_case("open"))
@@ -296,8 +296,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_a_sonora_link_with_nothing_to_open_is_bare() {
+    fn only_a_swara_or_sonora_link_with_nothing_to_open_is_bare() {
         for link in [
+            "swara:",
+            "swara://",
+            "swara:///",
+            "SWARA://",
+            "swara://open",
+            "swara://open?url=",
+            "SWARA://OPEN?url=",
             "sonora:",
             "sonora://",
             "sonora:///",
@@ -311,6 +318,9 @@ mod tests {
             assert!(is_own_link(link), "{link}");
         }
         for link in [
+            "swara://open?url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2Fabc",
+            "swara://theme/abc",
+            "swara:open",
             "sonora://open?url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2Fabc",
             "sonora://theme/abc",
             "sonora:open",

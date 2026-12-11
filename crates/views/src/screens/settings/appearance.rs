@@ -18,7 +18,7 @@ use crate::shared::popups::matches_query;
 use crate::shared::row_button::RowButton as _;
 
 /// The website's gallery of themes people made, whose install buttons hand a theme to Sonora.
-const COMMUNITY_THEMES: &str = "https://sonorahq.org/themes";
+const COMMUNITY_THEMES: &str = "https://github.com/BKiran27/SWARA#themes";
 /// How large a pack's sample glyphs draw on its card.
 const SAMPLE: Pixels = px(14.);
 const TYPEFACE_LIMIT: usize = 200;

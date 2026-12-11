@@ -29,7 +29,7 @@ common-server-address = 伺服器網址
 common-api-key = API 金鑰
 common-not-now = 稍後再說
 common-not-connected = 未連線
-common-sonora = Sonora
+common-sonora = SWARA
 common-more-count = +{ $count }
 option-variants = { $name } 的變體
 table-sorted-ascending = 遞增排列
@@ -127,7 +127,7 @@ downloads-cancel-all = 取消所有下載
 app-sign-out = 登出
 app-quit = 退出
 app-settings = 設定…
-app-hide = 隱藏 Sonora
+app-hide = 隱藏 SWARA
 app-hide-others = 隱藏其他
 app-show-all = 顯示全部
 app-edit = 編輯
@@ -140,7 +140,7 @@ window-maximize = 最大化
 window-restore = 還原
 
 # tray menu
-tray-show = 顯示 Sonora
+tray-show = 顯示 SWARA
 tray-play = 播放
 tray-pause = 暫停
 
@@ -286,4 +286,4 @@ count-folders =
     { $count ->
        *[other] { $count } 個資料夾
     }
-autostart-reason = 登入時開啟 Sonora
+autostart-reason = 登入時開啟 SWARA

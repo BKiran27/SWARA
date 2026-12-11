@@ -5,19 +5,19 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>sonora</string>
+	<string>swara</string>
 	<key>CFBundleIconFile</key>
-	<string>sonora</string>
+	<string>swara</string>
 	<key>CFBundleIconName</key>
-	<string>sonora</string>
+	<string>swara</string>
 	<key>CFBundleIdentifier</key>
-	<string>dev.nolight.sonora</string>
+	<string>io.github.bkiran27.swara</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Sonora</string>
+	<string>SWARA</string>
 	<key>CFBundleDisplayName</key>
-	<string>Sonora</string>
+	<string>SWARA</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -28,10 +28,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>Sonora link</string>
+			<string>SWARA link</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>sonora</string>
+				<string>swara</string>
 			</array>
 		</dict>
 		<dict>
@@ -154,7 +154,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Sonora looks for TVs and speakers on your network to cast music to.</string>
+	<string>SWARA looks for TVs and speakers on your network to cast music to.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_googlecast._tcp</string>

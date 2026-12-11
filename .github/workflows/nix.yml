@@ -74,7 +74,7 @@ permissions:
 jobs:
   build:
     name: nix ${{ matrix.system }}
-    if: github.repository == 'sonorahq/sonora'
+    if: github.repository == 'BKiran27/SWARA' && (github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_call' || vars.SWARA_CACHIX_CACHE != '')
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true

@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+from io import BytesIO
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,7 +45,7 @@ NAMED_COLORS = {"white": "#ffffff", "black": "#000000"}
 
 
 class Master:
-    """Reads the background and equalizer bars shared by the platform icons."""
+    """Reads the background and harmonic soundwave bars shared by the platform icons."""
 
     def __init__(self, path):
         if not path.exists():
@@ -63,36 +64,37 @@ class Master:
         self.span = width
 
         rect = svg.find(f"{ns}rect")
-        self.background = rect.get("fill") if rect is not None else "white"
+        self.background = rect.get("fill") if rect is not None else "#090B10"
 
         self.bars = []
+        self.foreground = "#A78BFA"
+        self.stroke = 4.0
+        self.cap = "round"
         for path_el in svg.iterfind(f"{ns}path"):
             match = re.fullmatch(
                 r"M(-?[\d.]+) (-?[\d.]+)V(-?[\d.]+)", path_el.get("d").strip()
             )
             if not match:
                 sys.exit(f"icons: unsupported path {path_el.get('d')!r}")
-            self.bars.append(tuple(float(n) for n in match.groups()))
-            self.foreground = path_el.get("stroke", "black")
+            x, y0, y1 = (float(n) for n in match.groups())
+            bar_color = path_el.get("stroke", self.foreground)
+            self.bars.append((x, y0, y1, bar_color))
+            self.foreground = bar_color
             self.stroke = float(path_el.get("stroke-width", 2))
             self.cap = path_el.get("stroke-linecap", "round")
 
         if not self.bars:
             sys.exit("icons: master has no bars")
 
-    def glyph(self, stroke):
+    def glyph(self, stroke, monochrome=None):
         return "\n".join(
-            f'  <path d="M{x} {y0}V{y1}" stroke="{self.foreground}"'
+            f'  <path d="M{x} {y0}V{y1}" stroke="{monochrome or color}"'
             f' stroke-width="{stroke:g}" stroke-linecap="{self.cap}"/>'
-            for x, y0, y1 in self.bars
+            for x, y0, y1, color in self.bars
         )
 
 
 def stroke_for(pixels, master):
-    """Raises small glyphs to the optical minimum for their displayed size, before any Retina scaling.
-
-    The master stroke wins when it is already thicker, so bars never merge at small sizes.
-    """
     for limit, width in OPTICAL_STROKE:
         if pixels <= limit:
             return max(width, master.stroke)
@@ -100,7 +102,6 @@ def stroke_for(pixels, master):
 
 
 def squircle(side, radius, smoothing):
-    """Builds a square with smooth corners, keeping each corner within half its side."""
     budget = side / 2
     reach = (1 + smoothing) * radius
     if reach > budget:
@@ -159,7 +160,6 @@ def round_svg(master, pixels):
 
 
 def squircle_svg(master, pixels):
-    """Draws the macOS icon with its Dock margin at the requested logical size."""
     canvas = 1024.0
     side = canvas * SQUIRCLE_FILL
     inset = (canvas - side) / 2
@@ -180,7 +180,6 @@ def squircle_svg(master, pixels):
 
 
 def readme_svg(master):
-    """Draws the squircle edge to edge in the master's own viewBox, without the macOS margin."""
     path = squircle(master.span, master.span * SQUIRCLE_RADIUS, SQUIRCLE_SMOOTHING)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{master.span:g}"'
@@ -195,7 +194,7 @@ def template_svg(master):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{master.span:g}"'
         f' height="{master.span:g}" viewBox="0 0 {master.span:g} {master.span:g}">\n'
-        f"{master.glyph(max(TRAY_STROKE, master.stroke))}\n"
+        f"{master.glyph(max(TRAY_STROKE, master.stroke), monochrome='#000000')}\n"
         f"</svg>\n"
     )
 
@@ -213,7 +212,6 @@ def rounded_svg(master, pixels):
 
 
 def layer_svg(master):
-    """Draws the bars alone on the Icon Composer canvas, leaving the background to icon.json."""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{ICON_CANVAS}"'
         f' height="{ICON_CANVAS}" viewBox="0 0 {master.span:g} {master.span:g}">\n'
@@ -223,7 +221,6 @@ def layer_svg(master):
 
 
 def srgb(color):
-    """Converts a master color to the opaque sRGB string icon.json expects."""
     hex_color = NAMED_COLORS.get(color, color).lstrip("#")
     if not re.fullmatch(r"[0-9a-fA-F]{6}", hex_color):
         sys.exit(f"icons: unsupported color {color!r}")
@@ -234,12 +231,7 @@ def srgb(color):
 
 
 def write_icon_bundle(master, path):
-    """Writes the Icon Composer bundle macOS 26 derives its dark, clear and tinted icons from.
-
-    Returns whether anything changed, since actool never compiles the same Assets.car twice.
-    """
     background = {"solid": srgb(master.background)}
-    # actool swaps any dark background for its own system-dark, so only the glyph varies.
     manifest = {
         "fill": background,
         "groups": [
@@ -248,7 +240,6 @@ def write_icon_bundle(master, path):
                     {
                         "image-name": "glyph.svg",
                         "name": "glyph",
-                        # Clear and tinted both draw the "tinted" variant, lit by luminance.
                         "fill-specializations": [
                             {"appearance": appearance, "value": background}
                             for appearance in ("dark", "tinted")
@@ -279,7 +270,6 @@ def write_icon_bundle(master, path):
 
 
 def compile_icon_bundle(bundle, workdir, target):
-    """Compiles the bundle with actool, which needs macOS and Xcode 26 or later."""
     out = workdir / "actool"
     out.mkdir()
     subprocess.run(
@@ -300,28 +290,80 @@ def compile_icon_bundle(bundle, workdir, target):
     shutil.copyfile(out / "Assets.car", target)
 
 
-def rasterize(svg_text, pixels, workdir, name):
-    """Renders directly from vector artwork onto a transparent pixel canvas."""
-    source = workdir / f"{name}.svg"
-    target = workdir / f"{name}.png"
-    source.write_text(svg_text, encoding="utf-8")
-    subprocess.run(
-        [
-            "rsvg-convert",
-            "--width", str(pixels),
-            "--height", str(pixels),
-            "--keep-aspect-ratio",
-            "--background-color", "none",
-            "--output", str(target),
-            str(source),
-        ],
-        check=True,
-    )
-    return target.read_bytes()
+def parse_hex_rgba(color):
+    hex_color = NAMED_COLORS.get(color, color).lstrip("#")
+    r = int(hex_color[0:2], 16)
+    g = int(hex_color[2:4], 16)
+    b = int(hex_color[4:6], 16)
+    return (r, g, b, 255)
+
+
+def rasterize_pillow(master, pixels, shape, logical_px, monochrome=None):
+    from PIL import Image, ImageDraw
+
+    ss = 4
+    w = pixels * ss
+    img = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+
+    bg = parse_hex_rgba(master.background)
+    inset = 0.0
+    if shape == "circle":
+        draw.ellipse((0, 0, w - 1, w - 1), fill=bg)
+    elif shape == "rounded":
+        r = int(w * WINDOWS_RADIUS)
+        draw.rounded_rectangle((0, 0, w - 1, w - 1), radius=r, fill=bg)
+    elif shape == "squircle":
+        inset = (1.0 - SQUIRCLE_FILL) / 2.0 * w
+        side = w * SQUIRCLE_FILL
+        r = int(side * 0.23)
+        draw.rounded_rectangle((inset, inset, inset + side - 1, inset + side - 1), radius=r, fill=bg)
+
+    scale = (w - 2 * inset) / master.span
+    sw = stroke_for(logical_px, master) * scale
+    if shape == "tray":
+        sw = max(TRAY_STROKE, master.stroke) * scale
+
+    for x, y0, y1, color in master.bars:
+        cx = inset + x * scale
+        cy0 = inset + y0 * scale
+        cy1 = inset + y1 * scale
+        half_w = sw / 2.0
+        col = parse_hex_rgba(monochrome or color)
+        draw.rounded_rectangle(
+            (cx - half_w, cy0 - half_w, cx + half_w, cy1 + half_w),
+            radius=half_w,
+            fill=col,
+        )
+
+    out = img.resize((pixels, pixels), Image.Resampling.LANCZOS)
+    buf = BytesIO()
+    out.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def rasterize(svg_text, pixels, workdir, name, master=None, shape="rounded", logical_px=None, monochrome=None):
+    if shutil.which("rsvg-convert"):
+        source = workdir / f"{name}.svg"
+        target = workdir / f"{name}.png"
+        source.write_text(svg_text, encoding="utf-8")
+        subprocess.run(
+            [
+                "rsvg-convert",
+                "--width", str(pixels),
+                "--height", str(pixels),
+                "--keep-aspect-ratio",
+                "--background-color", "none",
+                "--output", str(target),
+                str(source),
+            ],
+            check=True,
+        )
+        return target.read_bytes()
+    return rasterize_pillow(master, pixels, shape, logical_px or pixels, monochrome=monochrome)
 
 
 def write_ico(entries, path):
-    """Packs RGBA PNGs into a Windows icon family with 32-bit directory entries."""
     header = struct.pack("<HHH", 0, 1, len(entries))
     offset = len(header) + 16 * len(entries)
     directory = b""
@@ -344,7 +386,6 @@ def write_ico(entries, path):
 
 
 def write_icns(entries, path):
-    """Packs standard and Retina PNG representations into a macOS icon family."""
     body = b""
     for kind, blob in entries:
         body += kind.encode("ascii") + struct.pack(">I", len(blob) + 8) + blob
@@ -352,16 +393,13 @@ def write_icns(entries, path):
 
 
 def main():
-    if not shutil.which("rsvg-convert"):
-        sys.exit("icons: rsvg-convert missing, run under `nix shell nixpkgs#librsvg`")
-
     master = Master(MASTER)
     assets = ROOT / "assets"
 
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
 
-        scalable = assets / "linux" / "sonora.svg"
+        scalable = assets / "linux" / "swara.svg"
         scalable.parent.mkdir(parents=True, exist_ok=True)
         scalable.write_text(round_svg(master, 512), encoding="utf-8")
 
@@ -369,14 +407,22 @@ def main():
             readme_svg(master), encoding="utf-8"
         )
         (assets / "macos").mkdir(parents=True, exist_ok=True)
-        (assets / "macos" / "sonora.svg").write_text(readme_svg(master), encoding="utf-8")
+        (assets / "macos" / "swara.svg").write_text(readme_svg(master), encoding="utf-8")
         (assets / "windows").mkdir(parents=True, exist_ok=True)
-        (assets / "windows" / "sonora.svg").write_text(
+        (assets / "windows" / "swara.svg").write_text(
             rounded_svg(master, 512), encoding="utf-8"
         )
 
         for pixels in LINUX_SIZES:
-            blob = rasterize(round_svg(master, pixels), pixels, workdir, f"l{pixels}")
+            blob = rasterize(
+                round_svg(master, pixels),
+                pixels,
+                workdir,
+                f"l{pixels}",
+                master=master,
+                shape="circle",
+                logical_px=pixels,
+            )
             target = (
                 assets
                 / "linux"
@@ -384,7 +430,7 @@ def main():
                 / "hicolor"
                 / f"{pixels}x{pixels}"
                 / "apps"
-                / "sonora.png"
+                / "swara.png"
             )
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(blob)
@@ -392,37 +438,56 @@ def main():
         icns = []
         for kind, points, scale in ICNS_TYPES:
             blob = rasterize(
-                squircle_svg(master, points), points * scale, workdir, kind
+                squircle_svg(master, points),
+                points * scale,
+                workdir,
+                kind,
+                master=master,
+                shape="squircle",
+                logical_px=points * SQUIRCLE_FILL,
             )
             icns.append((kind, blob))
-        write_icns(icns, assets / "macos" / "sonora.icns")
+        write_icns(icns, assets / "macos" / "swara.icns")
 
         ico = [
             (
                 pixels,
-                rasterize(rounded_svg(master, pixels), pixels, workdir, f"w{pixels}"),
+                rasterize(
+                    rounded_svg(master, pixels),
+                    pixels,
+                    workdir,
+                    f"w{pixels}",
+                    master=master,
+                    shape="rounded",
+                    logical_px=pixels,
+                ),
             )
             for pixels in WINDOWS_SIZES
         ]
         windows = assets / "windows"
         windows.mkdir(parents=True, exist_ok=True)
-        write_ico(ico, windows / "sonora.ico")
+        write_ico(ico, windows / "swara.ico")
 
         tray = assets / "tray"
         tray.mkdir(parents=True, exist_ok=True)
         for pixels in TRAY_SIZES:
-            blob = rasterize(template_svg(master), pixels, workdir, f"t{pixels}")
+            blob = rasterize(
+                template_svg(master),
+                pixels,
+                workdir,
+                f"t{pixels}",
+                master=master,
+                shape="tray",
+                logical_px=pixels,
+                monochrome="#000000",
+            )
             (tray / f"template-{pixels}.png").write_bytes(blob)
-        for obsolete in ["template-32.png", "template-64.png", "sonora.png"]:
-            (tray / obsolete).unlink(missing_ok=True)
 
-        # Last, so an actool failure leaves every other icon already written.
-        bundle = assets / "macos" / "sonora.icon"
+        bundle = assets / "macos" / "swara.icon"
+        write_icon_bundle(master, bundle)
         car = assets / "macos" / "Assets.car"
         compiled = False
-        if sys.platform != "darwin":
-            print("icons: actool needs macOS, sonora.icon and Assets.car left as they were")
-        elif write_icon_bundle(master, bundle) or not car.exists():
+        if sys.platform == "darwin" and shutil.which("xcrun"):
             car.unlink(missing_ok=True)
             compile_icon_bundle(bundle, workdir, car)
             compiled = True

@@ -8,23 +8,23 @@ use anyhow::{Context as _, Result};
 
 #[cfg(target_os = "windows")]
 const UNINSTALLER: &str = "unins000.exe";
-/// The uninstall entry Inno Setup writes for Sonora's `AppId`, under the user or the machine.
+/// The uninstall entry Inno Setup writes for SWARA's `AppId`, under the user or the machine.
 #[cfg(target_os = "windows")]
-const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{8D65C17E-79E8-46D7-9A37-42E85E73F738}_is1";
+const UNINSTALL_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\{5157781F-DDFF-427D-BB02-E234D09F2A98}_is1";
 #[cfg(target_os = "windows")]
 const INSTALLER: &str = match cfg!(target_arch = "aarch64") {
-    true => "Sonora-Setup-arm64.exe",
-    false => "Sonora-Setup.exe",
+    true => "SWARA-Setup-arm64.exe",
+    false => "SWARA-Setup.exe",
 };
 /// Where Homebrew keeps the stable and the nightly cask, on Apple silicon and on Intel. Any of
-/// them existing means Homebrew owns /Applications/Sonora.app, though not a copy installed
+/// them existing means Homebrew owns /Applications/SWARA.app, though not a copy installed
 /// anywhere else.
 #[cfg(target_os = "macos")]
 const CASKROOMS: [&str; 4] = [
-    "/opt/homebrew/Caskroom/sonora",
-    "/opt/homebrew/Caskroom/sonora-nightly",
-    "/usr/local/Caskroom/sonora",
-    "/usr/local/Caskroom/sonora-nightly",
+    "/opt/homebrew/Caskroom/swara",
+    "/opt/homebrew/Caskroom/swara-nightly",
+    "/usr/local/Caskroom/swara",
+    "/usr/local/Caskroom/swara-nightly",
 ];
 
 /// How this copy of Sonora was installed, which decides whether it may replace itself.
@@ -107,9 +107,9 @@ impl Install {
     pub(super) fn beside(&self) -> Option<PathBuf> {
         match self {
             #[cfg(target_os = "macos")]
-            Self::Bundle(bundle) => Some(bundle.with_file_name(".Sonora.app.update")),
+            Self::Bundle(bundle) => Some(bundle.with_file_name(".SWARA.app.update")),
             #[cfg(not(any(target_os = "windows", target_os = "macos")))]
-            Self::AppImage(image) => Some(image.with_file_name(".sonora-update.AppImage")),
+            Self::AppImage(image) => Some(image.with_file_name(".swara-update.AppImage")),
             _ => None,
         }
     }
@@ -305,7 +305,7 @@ fn same_folder(left: &Path, right: &Path) -> bool {
 /// Whether this user can create files in `folder`, found by making and deleting a probe file.
 #[cfg(target_os = "windows")]
 fn writable(folder: &Path) -> bool {
-    let probe = folder.join(format!(".sonora-write-{}", std::process::id()));
+    let probe = folder.join(format!(".swara-write-{}", std::process::id()));
     match std::fs::OpenOptions::new()
         .write(true)
         .create_new(true)
@@ -352,7 +352,7 @@ fn unpack_bundle(image: &Path, staged: &Path) -> Result<PathBuf> {
         }
     });
     run(Command::new("/usr/bin/ditto")
-        .arg(mount.path().join("Sonora.app"))
+        .arg(mount.path().join("SWARA.app"))
         .arg(*staged))
     .context("cannot copy the new version off the disk image")?;
     let staged = DropGuard::dismiss(staged);
@@ -366,7 +366,7 @@ fn swap_bundle(staged: &Path, bundle: &Path) -> Result<()> {
     if !staged.is_dir() {
         anyhow::bail!("the unpacked update is gone");
     }
-    let retired = bundle.with_file_name(".Sonora.app.old");
+    let retired = bundle.with_file_name(".SWARA.app.old");
     remove(&retired)?;
     std::fs::rename(bundle, &retired).context("cannot move the old version aside")?;
     let retired = DropGuard::new(retired, |retired: PathBuf| {

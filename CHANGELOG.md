@@ -1,11 +1,24 @@
 # Changelog
 
-All notable changes to this project are documented in this file.
+All notable changes to SWARA and its upstream Sonora codebase are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased] - SWARA Derivative (BKiran27/SWARA)
+
+### Changed
+
+- **Complete Rebranding to SWARA (*Every Sound. One Universe.*)**:
+  - Renamed binary package from `sonora` to `swara` (`crates/sonora/Cargo.toml`, `.cargo/config.toml`, `Cargo.lock`) and repository metadata to `https://github.com/BKiran27/SWARA`.
+  - Replaced upstream branding with SWARA across application windows, macOS `Info.plist` (`io.github.bkiran27.swara`), Linux desktop entry (`assets/linux/swara.desktop`), MPRIS2 bus (`org.mpris.MediaPlayer2.swara`), CLI (`swara`), single-instance IPC socket (`swara.sock`), Windows registry/installer (`packaging/windows/swara.iss`), AUR/Flatpak/Nix manifests, and GitHub Actions workflows.
+  - Applied the **SWARA Design System** dark theme defaults (`#090B10` canvas, `#11151D` secondary surface, `#191F2A` elevated surfaces, `#A78BFA` violet primary accent, `#36DCC0` teal secondary accent, `#FFFFFF` / `#929BAA` typography) in `crates/ui/src/theme.rs`.
+  - Replaced application and tray artwork with the original geometric 5-bar SWARA soundwave identity (`assets/icon.svg`, `assets/icons/common/swara.svg`, `.ico`, `.icns`, Linux PNGs, and tray templates).
+  - Updated user-facing copy across all 21 Fluent localization bundles (`assets/i18n/*`) while preserving `Copyright © 2026 Sonora Contributors` attribution alongside SWARA derivative credits.
+  - Gated upstream usage stats ping (`crates/state/src/usage.rs`) behind an optional compile-time `SWARA_USAGE_ENDPOINT` so SWARA does not phone home to upstream Sonora servers.
+  - Added SWARA documentation (`docs/ARCHITECTURE.md`, `docs/BUILD.md`, `docs/WINDOWS_SETUP.md`, `docs/PROVIDERS.md`, `docs/LICENSING.md`, `docs/ROADMAP.md`) and updated `README.md`.
+
+## [Upstream] - Sonora Unreleased
 
 ### Added
 

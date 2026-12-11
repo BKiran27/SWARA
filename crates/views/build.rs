@@ -7,6 +7,7 @@ use std::process::Command;
 /// Empty values are skipped. A release build, a detached head or a missing git leave it unset.
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-env-changed=SWARA_BRANCH");
     println!("cargo:rerun-if-env-changed=SONORA_BRANCH");
     println!("cargo:rerun-if-env-changed=RBUILD_BRANCH");
     if env::var_os("CARGO_CFG_DEBUG_ASSERTIONS").is_none() {
@@ -17,11 +18,12 @@ fn main() {
     if let Some(head) = git(&["rev-parse", "--path-format=absolute", "--git-path", "HEAD"]) {
         println!("cargo:rerun-if-changed={head}");
     }
-    let branch = variable("SONORA_BRANCH")
+    let branch = variable("SWARA_BRANCH")
+        .or_else(|| variable("SONORA_BRANCH"))
         .or_else(|| variable("RBUILD_BRANCH"))
         .or_else(|| git(&["symbolic-ref", "--quiet", "--short", "HEAD"]));
     if let Some(branch) = branch {
-        println!("cargo:rustc-env=SONORA_BRANCH={branch}");
+        println!("cargo:rustc-env=SWARA_BRANCH={branch}");
     }
 }
 

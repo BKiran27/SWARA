@@ -114,9 +114,9 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "$NIGHTLY" ]; then
-            export SONORA_VERSION="$NIGHTLY" SONORA_CHANNEL=nightly SONORA_COMMIT="$GITHUB_SHA"
+            export SWARA_VERSION="$NIGHTLY" SWARA_CHANNEL=nightly SWARA_COMMIT="$GITHUB_SHA"
           fi
-          cargo build --release --locked --package sonora --target "$TARGET"
+          cargo build --release --locked --package swara --target "$TARGET"
 
       - name: reuse the released executable
         if: inputs.reuse && runner.os != 'macOS'
@@ -129,8 +129,8 @@ jobs:
           set -euo pipefail
           suffix=""
           if [ "$RUNNER_OS" = Windows ]; then suffix=.exe; fi
-          bash scripts/download-release-asset.sh "$TAG" "sonora-$TAG-$TARGET$suffix" \
-            "target/$TARGET/release/sonora$suffix"
+          bash scripts/download-release-asset.sh "$TAG" "swara-$TAG-$TARGET$suffix" \
+            "target/$TARGET/release/swara$suffix"
 
       - name: stage the executable
         if: ${{ !inputs.reuse || runner.os != 'macOS' }}
@@ -144,20 +144,20 @@ jobs:
           case "$RUNNER_OS" in
             macOS)
               cp \
-                "target/$TARGET/release/sonora" \
-                "dist/sonora-$TARGET"
+                "target/$TARGET/release/swara" \
+                "dist/swara-$TARGET"
               ;;
 
             Windows)
               cp \
-                "target/$TARGET/release/sonora.exe" \
-                "dist/sonora-$VERSION-$TARGET.exe"
+                "target/$TARGET/release/swara.exe" \
+                "dist/swara-$VERSION-$TARGET.exe"
               ;;
 
             *)
               cp \
-                "target/$TARGET/release/sonora" \
-                "dist/sonora-$VERSION-$TARGET"
+                "target/$TARGET/release/swara" \
+                "dist/swara-$VERSION-$TARGET"
               ;;
           esac
 
@@ -182,11 +182,11 @@ jobs:
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             arch: x64compatible
-            setup: Sonora-Setup
+            setup: SWARA-Setup
           - target: aarch64-pc-windows-msvc
             os: windows-11-arm
             arch: arm64
-            setup: Sonora-Setup-arm64
+            setup: SWARA-Setup-arm64
     steps:
       - uses: actions/checkout@v7
 
@@ -236,7 +236,7 @@ jobs:
         if: steps.signing.outputs.policy != ''
         uses: ./.github/actions/sign
         with:
-          file: dist/sonora-${{ steps.meta.outputs.version }}-${{ matrix.target }}.exe
+          file: dist/swara-${{ steps.meta.outputs.version }}-${{ matrix.target }}.exe
           artifact: unsigned-exe-${{ matrix.target }}
           policy: ${{ steps.signing.outputs.policy }}
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -251,20 +251,20 @@ jobs:
           VERSION: ${{ steps.meta.outputs.version }}
           NIGHTLY: ${{ inputs.nightly }}
           TARGET: ${{ matrix.target }}
-          SONORA_ARCH: ${{ matrix.arch }}
-          SONORA_SETUP: ${{ matrix.setup }}
+          SWARA_ARCH: ${{ matrix.arch }}
+          SWARA_SETUP: ${{ matrix.setup }}
         run: |
           $number = if ($env:NIGHTLY) { $env:NIGHTLY } else { $env:VERSION.TrimStart("v") }
           if ($number -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
             $number = "0.0.0"
           }
-          $env:SONORA_VERSION = $number
+          $env:SWARA_VERSION = $number
           $channel = if ($env:NIGHTLY) { "nightly" } else { "stable" }
           @{ version = $number; channel = $channel; commit = $env:GITHUB_SHA } | ConvertTo-Json | Set-Content -Encoding utf8NoBOM build.json
-          $env:SONORA_BUILD_METADATA = (Resolve-Path build.json).Path
-          $env:SONORA_EXE = (Resolve-Path "dist/sonora-$env:VERSION-$env:TARGET.exe").Path
-          $env:SONORA_DIST = (Resolve-Path "dist").Path
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "packaging/windows/sonora.iss"
+          $env:SWARA_BUILD_METADATA = (Resolve-Path build.json).Path
+          $env:SWARA_EXE = (Resolve-Path "dist/swara-$env:VERSION-$env:TARGET.exe").Path
+          $env:SWARA_DIST = (Resolve-Path "dist").Path
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "packaging/windows/swara.iss"
 
       - name: sign the installer
         if: steps.signing.outputs.policy != ''
@@ -329,56 +329,56 @@ jobs:
           set -euo pipefail
 
           mkdir -p \
-            Sonora.app/Contents/MacOS \
-            Sonora.app/Contents/Resources
+            SWARA.app/Contents/MacOS \
+            SWARA.app/Contents/Resources
 
           lipo -create \
-            -output Sonora.app/Contents/MacOS/sonora \
-            darwin/sonora-aarch64-apple-darwin \
-            darwin/sonora-x86_64-apple-darwin
-          chmod +x Sonora.app/Contents/MacOS/sonora
-          lipo -info Sonora.app/Contents/MacOS/sonora
+            -output SWARA.app/Contents/MacOS/swara \
+            darwin/swara-aarch64-apple-darwin \
+            darwin/swara-x86_64-apple-darwin
+          chmod +x SWARA.app/Contents/MacOS/swara
+          lipo -info SWARA.app/Contents/MacOS/swara
 
           # The Homebrew casks link these into the shell completion folders.
-          completions=Sonora.app/Contents/Resources/completions
+          completions=SWARA.app/Contents/Resources/completions
           mkdir -p "$completions"
-          Sonora.app/Contents/MacOS/sonora completions bash > "$completions/sonora.bash"
-          Sonora.app/Contents/MacOS/sonora completions zsh > "$completions/_sonora"
-          Sonora.app/Contents/MacOS/sonora completions fish > "$completions/sonora.fish"
-          test -s "$completions/sonora.bash"
-          test -s "$completions/_sonora"
-          test -s "$completions/sonora.fish"
+          SWARA.app/Contents/MacOS/swara completions bash > "$completions/swara.bash"
+          SWARA.app/Contents/MacOS/swara completions zsh > "$completions/_swara"
+          SWARA.app/Contents/MacOS/swara completions fish > "$completions/swara.fish"
+          test -s "$completions/swara.bash"
+          test -s "$completions/_swara"
+          test -s "$completions/swara.fish"
 
           cp \
-            assets/macos/sonora.icns \
+            assets/macos/swara.icns \
             assets/macos/Assets.car \
-            Sonora.app/Contents/Resources/
+            SWARA.app/Contents/Resources/
 
           cp \
             COPYING \
-            Sonora.app/Contents/Resources/LICENSE
+            SWARA.app/Contents/Resources/LICENSE
 
           cp \
             docs/THIRD-PARTY.md \
-            Sonora.app/Contents/Resources/
+            SWARA.app/Contents/Resources/
 
           cp \
             assets/fonts/LICENSE.txt \
-            Sonora.app/Contents/Resources/LICENSE.Inter
+            SWARA.app/Contents/Resources/LICENSE.Inter
 
-          mkdir -p Sonora.app/Contents/Resources/icons
-          cp assets/icons/LICENSE Sonora.app/Contents/Resources/icons/LICENSE
+          mkdir -p SWARA.app/Contents/Resources/icons
+          cp assets/icons/LICENSE SWARA.app/Contents/Resources/icons/LICENSE
           for licence in assets/icons/*/LICENSE; do
             pack="$(basename "$(dirname "$licence")")"
-            cp "$licence" "Sonora.app/Contents/Resources/icons/LICENSE.$pack"
+            cp "$licence" "SWARA.app/Contents/Resources/icons/LICENSE.$pack"
           done
 
           sed \
             "s/@VERSION@/$NUMBER/g" \
             assets/macos/Info.plist \
-            > Sonora.app/Contents/Info.plist
+            > SWARA.app/Contents/Info.plist
 
-          plutil -lint Sonora.app/Contents/Info.plist
+          plutil -lint SWARA.app/Contents/Info.plist
 
       - name: reuse the released bundle
         if: inputs.reuse
@@ -387,10 +387,10 @@ jobs:
           TAG: ${{ inputs.reuse }}
         run: |
           set -euo pipefail
-          bash scripts/download-release-asset.sh "$TAG" "sonora-$TAG-macos.dmg" release.dmg
+          bash scripts/download-release-asset.sh "$TAG" "swara-$TAG-macos.dmg" release.dmg
           mkdir mounted
           hdiutil attach -readonly -nobrowse -mountpoint "$PWD/mounted" release.dmg
-          cp -R mounted/Sonora.app .
+          cp -R mounted/SWARA.app .
           hdiutil detach "$PWD/mounted"
 
       - name: record the bundle's channel
@@ -402,7 +402,7 @@ jobs:
           channel=stable
           if [ -n "$NIGHTLY" ]; then channel=nightly; fi
           jq -n --arg version "$version" --arg channel "$channel" --arg commit "$GITHUB_SHA" \
-            '{version: $version, channel: $channel, commit: $commit}' > Sonora.app/Contents/Resources/sonora-build.json
+            '{version: $version, channel: $channel, commit: $commit}' > SWARA.app/Contents/Resources/swara-build.json
 
       # MACOS_CERTIFICATE is the base64 of a .p12 holding the Developer ID Application certificate
       # and its key, and APPLE_API_KEY the .p8 of an App Store Connect API key with the Developer
@@ -460,26 +460,26 @@ jobs:
           set -euo pipefail
 
           # A bundle reused from a release still carries that release's stapled ticket.
-          rm -f Sonora.app/Contents/CodeResources
+          rm -f SWARA.app/Contents/CodeResources
 
-          if [ "$IDENTITY" = - ]; then
-            codesign --force --sign - Sonora.app
+          if [ "$IDENTITY" = - ] || [ ! -f assets/macos/swara.entitlements ]; then
+            codesign --force --sign "$IDENTITY" SWARA.app
           else
             codesign \
               --force \
               --options runtime \
               --timestamp \
-              --entitlements assets/macos/sonora.entitlements \
+              --entitlements assets/macos/swara.entitlements \
               --sign "$IDENTITY" \
-              Sonora.app
+              SWARA.app
           fi
 
           codesign \
             --verify \
             --strict \
             --verbose=2 \
-            Sonora.app
-          codesign --display --entitlements - --verbose=2 Sonora.app
+            SWARA.app
+          codesign --display --entitlements - --verbose=2 SWARA.app
 
       # The app gets its own ticket stapled before it goes on the disk image, so a copy Homebrew or
       # the updater takes off the image opens offline too.
@@ -492,11 +492,11 @@ jobs:
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
           set -euo pipefail
-          ditto -c -k --keepParent Sonora.app "$RUNNER_TEMP/Sonora.zip"
-          bash scripts/notarize-macos.sh "$RUNNER_TEMP/Sonora.zip"
-          rm "$RUNNER_TEMP/Sonora.zip"
-          xcrun stapler staple Sonora.app
-          spctl --assess --type execute --verbose=2 Sonora.app
+          ditto -c -k --keepParent SWARA.app "$RUNNER_TEMP/SWARA.zip"
+          bash scripts/notarize-macos.sh "$RUNNER_TEMP/SWARA.zip"
+          rm "$RUNNER_TEMP/SWARA.zip"
+          xcrun stapler staple SWARA.app
+          spctl --assess --type execute --verbose=2 SWARA.app
 
       - name: create the disk image
         shell: bash
@@ -506,12 +506,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist staging
-          cp -R Sonora.app staging/
+          cp -R SWARA.app staging/
           ln -s /Applications staging/Applications
           megabytes=$(du -ms staging | cut -f1)
-          image="dist/sonora-$VERSION-macos.dmg"
+          image="dist/swara-$VERSION-macos.dmg"
           hdiutil create \
-            -volname Sonora \
+            -volname SWARA \
             -srcfolder staging \
             -size "$((megabytes + 128))m" \
             -ov \
@@ -533,7 +533,7 @@ jobs:
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
         run: |
           set -euo pipefail
-          image="dist/sonora-$VERSION-macos.dmg"
+          image="dist/swara-$VERSION-macos.dmg"
           bash scripts/notarize-macos.sh "$image"
           xcrun stapler staple "$image"
           spctl --assess --type open --context context:primary-signature --verbose=2 "$image"
@@ -603,12 +603,12 @@ jobs:
           update=""
           case "$number" in
             "" | *-*) ;;
-            *) update="$zsync|latest|sonora-*-$ARCH.AppImage.zsync" ;;
+            *) update="$zsync|latest|swara-*-$ARCH.AppImage.zsync" ;;
           esac
           if [ -n "$NIGHTLY" ]; then
             version=nightly
             number="$NIGHTLY"
-            update="$zsync|nightly|sonora-*-$ARCH.AppImage.zsync"
+            update="$zsync|nightly|swara-*-$ARCH.AppImage.zsync"
           fi
 
           {
@@ -655,12 +655,12 @@ jobs:
           set -euo pipefail
 
           mkdir -p AppDir/usr/bin
-          cp "staged/sonora-$VERSION-$TARGET" AppDir/usr/bin/sonora
-          chmod +x AppDir/usr/bin/sonora
+          cp "staged/swara-$VERSION-$TARGET" AppDir/usr/bin/swara
+          chmod +x AppDir/usr/bin/swara
           channel=stable
           if [ -n "$NIGHTLY" ]; then channel=nightly; fi
           jq -n --arg version "$NUMBER" --arg channel "$channel" --arg commit "$GITHUB_SHA" \
-            '{version: $version, channel: $channel, commit: $commit}' > AppDir/usr/bin/sonora-build.json
+            '{version: $version, channel: $channel, commit: $commit}' > AppDir/usr/bin/swara-build.json
 
           # Artwork is compiled into the executable. The AppDir supplies launcher integration.
           mkdir -p AppDir/usr/share/icons
@@ -670,38 +670,38 @@ jobs:
           # entry the Flatpak and the distribution packages install stays as it is.
           homepage="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           mkdir -p desktop
-          cp assets/linux/sonora.desktop desktop/sonora.desktop
+          cp assets/linux/swara.desktop desktop/swara.desktop
           {
-            echo "X-AppImage-Name=Sonora"
+            echo "X-AppImage-Name=SWARA"
             echo "X-AppImage-Arch=$ARCH"
             echo "X-AppImage-Homepage=$homepage"
             if [ -n "$NUMBER" ]; then echo "X-AppImage-Version=$NUMBER"; fi
             if [ -n "$UPDATE" ]; then echo "X-AppImage-UpdateURL=$homepage"; fi
-          } >> desktop/sonora.desktop
-          desktop-file-validate desktop/sonora.desktop
+          } >> desktop/swara.desktop
+          desktop-file-validate desktop/swara.desktop
 
           ./linuxdeploy \
             --appdir AppDir \
-            --executable AppDir/usr/bin/sonora \
-            --desktop-file desktop/sonora.desktop \
-            --icon-file assets/linux/sonora.svg
+            --executable AppDir/usr/bin/swara \
+            --desktop-file desktop/swara.desktop \
+            --icon-file assets/linux/swara.svg
 
           # appimagetool makes the image's own icon only from a PNG or XPM in the top level of the
           # AppDir, and linuxdeploy puts the SVG there.
-          cp assets/linux/icons/hicolor/256x256/apps/sonora.png AppDir/sonora.png
+          cp assets/linux/icons/hicolor/256x256/apps/swara.png AppDir/swara.png
 
           # The Vulkan loader has to be the host's: it is what finds the host's ICD, and a loader
           # this old paired with a current driver is how an AppImage stops starting.
           rm -f AppDir/usr/lib/libvulkan.so.1*
 
-          mkdir -p AppDir/usr/share/doc/sonora/icons
-          cp COPYING AppDir/usr/share/doc/sonora/LICENSE
-          cp docs/THIRD-PARTY.md AppDir/usr/share/doc/sonora/
-          cp assets/fonts/LICENSE.txt AppDir/usr/share/doc/sonora/LICENSE.Inter
-          cp assets/icons/LICENSE AppDir/usr/share/doc/sonora/icons/LICENSE
+          mkdir -p AppDir/usr/share/doc/swara/icons
+          cp COPYING AppDir/usr/share/doc/swara/LICENSE
+          cp docs/THIRD-PARTY.md AppDir/usr/share/doc/swara/
+          cp assets/fonts/LICENSE.txt AppDir/usr/share/doc/swara/LICENSE.Inter
+          cp assets/icons/LICENSE AppDir/usr/share/doc/swara/icons/LICENSE
           for licence in assets/icons/*/LICENSE; do
             pack="$(basename "$(dirname "$licence")")"
-            cp "$licence" "AppDir/usr/share/doc/sonora/icons/LICENSE.$pack"
+            cp "$licence" "AppDir/usr/share/doc/swara/icons/LICENSE.$pack"
           done
 
       - name: build the AppImage
@@ -711,7 +711,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          image="sonora-$VERSION-$ARCH.AppImage"
+          image="swara-$VERSION-$ARCH.AppImage"
 
           # Given update information, appimagetool embeds it and writes the .zsync that
           # AppImageUpdate diffs against beside the image, with a zsyncmake of its own.
@@ -730,13 +730,13 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          image="sonora-$VERSION-$ARCH.AppImage"
+          image="swara-$VERSION-$ARCH.AppImage"
           "./$image" --appimage-extract > /dev/null
-          test -x squashfs-root/usr/bin/sonora
-          test -f squashfs-root/sonora.desktop
-          grep -qx "X-AppImage-Arch=$ARCH" squashfs-root/sonora.desktop
+          test -x squashfs-root/usr/bin/swara
+          test -f squashfs-root/swara.desktop
+          grep -qx "X-AppImage-Arch=$ARCH" squashfs-root/swara.desktop
           if [ -n "$NUMBER" ]; then
-            grep -qx "X-AppImage-Version=$NUMBER" squashfs-root/sonora.desktop
+            grep -qx "X-AppImage-Version=$NUMBER" squashfs-root/swara.desktop
           fi
           if [ -n "$UPDATE" ]; then
             test -f "$image.zsync"
@@ -745,9 +745,9 @@ jobs:
           else
             test ! -e "$image.zsync"
           fi
-          test -f squashfs-root/usr/share/doc/sonora/THIRD-PARTY.md
+          test -f squashfs-root/usr/share/doc/swara/THIRD-PARTY.md
           test ! -e squashfs-root/usr/lib/libvulkan.so.1
-          ldd squashfs-root/usr/bin/sonora
+          ldd squashfs-root/usr/bin/swara
           rm -rf squashfs-root
 
       - uses: actions/upload-artifact@v7
@@ -805,7 +805,7 @@ jobs:
         uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
         with:
           manifest-path: packaging/flatpak/flatpak-builder.yaml
-          bundle: sonora-${{ steps.meta.outputs.version }}-${{ matrix.variant.arch }}.flatpak
+          bundle: swara-${{ steps.meta.outputs.version }}-${{ matrix.variant.arch }}.flatpak
           arch: ${{ matrix.variant.arch }}
           upload-artifact: true
           artifact-name: flatpak-${{ matrix.variant.arch }}
@@ -869,7 +869,7 @@ jobs:
               site/repo "$bundle"
           done
           flatpak build-update-repo \
-            --title=Sonora \
+            --title=SWARA \
             --generate-static-deltas \
             --prune \
             --prune-depth=3 \
@@ -923,7 +923,7 @@ jobs:
       - name: stage the licenses
         env:
           VERSION: ${{ github.ref_name }}
-        run: ./scripts/licenses-tarball.sh "dist/sonora-$VERSION-licenses.tar.gz"
+        run: ./scripts/licenses-tarball.sh "dist/swara-$VERSION-licenses.tar.gz"
 
       - name: checksums
         run: cd dist && shasum -a 256 * > SHA256SUMS
@@ -966,14 +966,14 @@ jobs:
           merge-multiple: true
 
       - name: stage the licenses
-        run: ./scripts/licenses-tarball.sh dist/sonora-nightly-licenses.tar.gz
+        run: ./scripts/licenses-tarball.sh dist/swara-nightly-licenses.tar.gz
 
       - name: record portable build metadata
         env:
           NIGHTLY: ${{ inputs.nightly }}
         run: |
           jq -n --arg version "$NIGHTLY" --arg commit "$GITHUB_SHA" \
-            '{version: $version, channel: "nightly", commit: $commit}' > dist/sonora-build.json
+            '{version: $version, channel: "nightly", commit: $commit}' > dist/swara-build.json
 
       - name: checksums
         run: cd dist && shasum -a 256 * > SHA256SUMS
@@ -1008,14 +1008,14 @@ jobs:
           set -euo pipefail
           commit="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA"
           {
-            printf 'Sonora %s, built from [`%s`](%s) on `main`.\n\n' "$NIGHTLY" "${GITHUB_SHA:0:7}" "$commit"
+            printf 'SWARA %s, built from [`%s`](%s) on `main`.\n\n' "$NIGHTLY" "${GITHUB_SHA:0:7}" "$commit"
             if [ -n "$REUSED" ]; then
               printf 'This nightly uses the executables from stable release %s.\n' "$REUSED"
             else
               printf 'A nightly build has not been through the testing a release gets. '
               printf 'Report what breaks in the issues and mention that it is the nightly.\n'
             fi
-            printf '\nFor a portable executable, keep sonora-build.json beside it to preserve its nightly version and update channel.\n'
+            printf '\nFor a portable executable, keep swara-build.json beside it to preserve its nightly version and update channel.\n'
           } > notes.md
           if gh release view nightly-build > /dev/null 2>&1; then
             gh release upload nightly-build dist/* --clobber
@@ -1082,9 +1082,9 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: gh workflow run nightly.yml --repo "$GITHUB_REPOSITORY" --ref main -f release_tag="$RELEASE_TAG"
 
-  # sonora-bin is rendered from packaging/aur/sonora-bin/PKGBUILD on every stable release, so the AUR
+  # swara-bin is rendered from packaging/aur/swara-bin/PKGBUILD on every stable release, so the AUR
   # repository only ever holds what this job pushed. It needs AUR_SSH_KEY, the key nightly.yml
-  # pushes sonora-nightly-bin with, since one AUR account maintains both.
+  # pushes swara-nightly-bin with, since one AUR account maintains both.
   aur:
     needs: release
     if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
@@ -1108,8 +1108,8 @@ jobs:
           curl -fsSL "$base/releases/download/$TAG/SHA256SUMS" > sums
           sum() { awk -v file="$1" '$2 == file { print $1 }' sums; }
           source="$(curl -fsSL "$base/archive/refs/tags/$TAG.tar.gz" | sha256sum | cut -d ' ' -f 1)"
-          x86_64="$(sum "sonora-$TAG-x86_64-unknown-linux-gnu")"
-          aarch64="$(sum "sonora-$TAG-aarch64-unknown-linux-gnu")"
+          x86_64="$(sum "swara-$TAG-x86_64-unknown-linux-gnu")"
+          aarch64="$(sum "swara-$TAG-aarch64-unknown-linux-gnu")"
           test -n "$x86_64"
           test -n "$aarch64"
 
@@ -1119,7 +1119,7 @@ jobs:
             -e "s/@SHA256_SOURCE@/$source/" \
             -e "s/@SHA256_X86_64@/$x86_64/" \
             -e "s/@SHA256_AARCH64@/$aarch64/" \
-            packaging/aur/sonora-bin/PKGBUILD > package/PKGBUILD
+            packaging/aur/swara-bin/PKGBUILD > package/PKGBUILD
           if grep -n '@[A-Z0-9_]*@' package/PKGBUILD; then exit 1; fi
 
           # A package build downloads every source and checks it against its sum, so a PKGBUILD
@@ -1147,7 +1147,7 @@ jobs:
             > ~/.ssh/known_hosts
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
 
-          git clone -q ssh://aur@aur.archlinux.org/sonora-bin.git aur-repo
+          git clone -q ssh://aur@aur.archlinux.org/swara-bin.git aur-repo
           cp package/PKGBUILD package/.SRCINFO aur-repo/
           cd aur-repo
           git add PKGBUILD .SRCINFO
@@ -1158,5 +1158,5 @@ jobs:
           git \
             -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "upgpkg: sonora-bin ${TAG#v}-1"
+            commit -q -m "upgpkg: swara-bin ${TAG#v}-1"
           git push origin HEAD:master
