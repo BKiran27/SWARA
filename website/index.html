@@ -1,291 +1,507 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scheme="adaptive">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SWARA — Every Sound. One Universe.</title>
-  <meta name="description" content="SWARA is a fast, native desktop music workstation built in Rust and GPUI. Stream Spotify, Apple Music, YouTube Music, TIDAL, Deezer, Jellyfin, Plex, Subsonic, and local lossless libraries from one interface." />
+  <meta name="description" content="SWARA is a fast, native desktop music player built in Rust and GPUI for Spotify, Apple Music, YouTube Music, TIDAL, Deezer, Jellyfin, Plex, Subsonic, and your local library." />
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body>
+<body id="top">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="slot" aria-hidden="true"></div>
+
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="./" class="brand">
-        <img src="assets/swara-icon.svg" alt="SWARA logo" />
-        <span>SWARA</span>
-      </a>
-      <nav class="nav-links" data-nav-links>
-        <a href="features/">Features</a>
-        <a href="screenshots/">Screenshots</a>
-        <a href="downloads/">Downloads</a>
-        <a href="docs/">Docs</a>
-        <a href="faq/">FAQ</a>
-        <a href="about/">About</a>
-      </nav>
-      <div class="nav-actions">
-        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
-        <a href="downloads/" class="btn btn-primary btn-sm">Download</a>
-        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <div class="page-col nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand">
+          <img src="assets/swara-icon.svg" alt="SWARA" />
+          <span>SWARA</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#steps">Install</a>
+          <a href="#about">Features</a>
+          <a href="downloads/">Downloads</a>
+          <a href="docs/">Docs</a>
+          <a href="themes/">Themes <span class="badge-new">New</span></a>
+          <a href="faq/">FAQ</a>
+          <a href="changelog/">Changelog</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="ctrl-btn scheme-toggle" data-scheme-toggle aria-label="Colour scheme" aria-expanded="false" title="Colour scheme (18 presets)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <div class="scheme-popover" data-scheme-popover role="listbox" aria-label="Theme selection"></div>
+
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="ctrl-btn gh-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="count" data-gh-stars>★</span>
+        </a>
+
+        <a href="#steps" class="ctrl-btn cta-sm">Install</a>
+
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
+  <div class="mobile-scrim" data-mobile-scrim></div>
+  <nav class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href="#steps">Install</a>
+    <a href="#about">Features</a>
+    <a href="downloads/">Downloads</a>
+    <a href="docs/">Docs</a>
+    <a href="themes/"><span>Themes</span> <span class="badge-new">New</span></a>
+    <a href="faq/">FAQ</a>
+    <a href="changelog/">Changelog</a>
+    <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener"><span>GitHub</span> <span data-gh-stars style="color:var(--dim);">★</span></a>
+  </nav>
+
   <main>
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="container">
-        <div class="pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 10.5v3M8.25 7.5v9M12 4.5v15M15.75 7.5v9M19.5 10.5v3"/></svg>
-          Native Rust &amp; GPUI Desktop Client • Windows, macOS, Linux
+      <div class="page-col inner">
+        <div class="mark" data-enter="0">
+          <img src="assets/swara-icon.svg" alt="SWARA mark" />
         </div>
-        <h1>Every Sound. <span class="gradient-text">One Universe.</span></h1>
-        <p class="lead">
-          Unite Spotify, Apple Music, YouTube Music, TIDAL, Deezer, Jellyfin, Plex, Subsonic, and local lossless audio inside one GPU-accelerated desktop workstation.
+        <h1 data-enter="1">SWARA</h1>
+        <p class="sub" data-enter="2">
+          A music player for Spotify, Apple Music, YouTube Music, TIDAL, Deezer, Jellyfin, Plex, Subsonic and your own files.
         </p>
-        <div class="hero-cta">
-          <a href="downloads/" class="btn btn-primary" data-hero-download>Checking GitHub Releases…</a>
-          <a href="downloads/" class="btn btn-secondary">All Platforms &amp; Checksums</a>
-          <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-ghost">View Source Code</a>
+        <div class="cta" data-enter="3">
+          <a href="#steps" class="pill-btn pill-btn-primary">Install</a>
+          <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="pill-btn pill-btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>Source</span>
+          </a>
         </div>
-        <p class="release-status-note" data-release-status>Querying live assets from <code>github.com/BKiran27/SWARA/releases</code>…</p>
+        <div class="fine" data-enter="4">
+          <a href="changelog/" class="mono" data-hero-version>v0.53.0-beta.2</a>
+          <span>·</span>
+          <span>Windows, macOS, Linux</span>
+          <span>·</span>
+          <a href="licenses/">GPL-3.0-or-later</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- Interactive Desktop Workstation Showcase -->
-        <div class="app-showcase" aria-label="Interactive SWARA Desktop Interface Preview">
-          <div class="app-titlebar">
-            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:600;color:var(--text-muted);">
-              <img src="assets/swara-icon.svg" alt="" width="16" height="16" />
-              SWARA — Interactive UI Architecture Preview
+    <!-- Live Interactive Desktop AppMock + Mobile Showcase -->
+    <section class="preview" aria-label="Interactive SWARA Player Preview">
+      <div class="page-col">
+        <div class="frame" data-appmock>
+          <!-- Titlebar -->
+          <div class="m-titlebar">
+            <div class="m-bar-group">
+              <button type="button" class="m-icon-btn" data-m-toggle-left title="Toggle sidebar" aria-label="Toggle sidebar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+              </button>
+              <button type="button" class="m-icon-btn" data-m-prev title="Previous track" aria-label="Previous"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="m-icon-btn" data-m-next title="Next track" aria-label="Next"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
             </div>
-            <div class="preview-tabs">
-              <button class="preview-tab active" data-preview-tab="workspace">Workspace</button>
-              <button class="preview-tab" data-preview-tab="eq">10-Band EQ</button>
-              <button class="preview-tab" data-preview-tab="lyrics">Synced Lyrics</button>
+            <div style="font-size:11.5px;color:var(--m-dim);font-weight:500;">SWARA — Every Sound. One Universe.</div>
+            <div class="m-bar-group">
+              <button type="button" class="m-icon-btn" data-m-queue-tab title="Queue panel" aria-label="Queue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h12M4 18h8"/></svg></button>
+              <button type="button" class="m-icon-btn" data-m-lyrics-tab title="Lyrics panel" aria-label="Lyrics"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 8-9 9-8-8 9-9Z"/><path d="M9 15 4 20"/></svg></button>
+              <span class="m-sep-v"></span>
+              <button type="button" class="m-icon-btn" data-m-toggle-right title="Toggle right panel" aria-label="Toggle right panel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="app-shell">
-            <aside class="app-sidebar">
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-subtle);margin-bottom:0.5rem;">Library</div>
-              <div class="app-sidebar-item active"><span>Home</span><span style="color:var(--secondary);">●</span></div>
-              <div class="app-sidebar-item"><span>Search</span></div>
-              <div class="app-sidebar-item"><span>Albums &amp; Artists</span></div>
-              <div class="app-sidebar-item"><span>Liked Tracks</span></div>
-              <div class="app-sidebar-item"><span>Local FLAC</span></div>
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-subtle);margin:1rem 0 0.5rem;">Sources</div>
-              <div class="app-sidebar-item"><span>Spotify</span><span style="color:var(--primary);font-size:0.75rem;">API</span></div>
-              <div class="app-sidebar-item"><span>YouTube Music</span></div>
-              <div class="app-sidebar-item"><span>Jellyfin / Plex</span></div>
-              <div class="app-sidebar-item"><span>SWARA Sessions</span></div>
+          <!-- 3-Pane Workspace -->
+          <div class="m-workspace">
+            <!-- Left Sidebar -->
+            <aside class="m-side-left">
+              <button type="button" class="m-nav-item" data-m-nav="Discover">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+                <span>Home</span>
+              </button>
+              <button type="button" class="m-nav-item" data-m-nav="Universal Search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Search</span>
+              </button>
+              <button type="button" class="m-nav-item" data-m-nav="Recently Played">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>Recents</span>
+              </button>
+
+              <div class="m-nav-group"><span>Library</span></div>
+              <button type="button" class="m-nav-item" data-m-nav="Liked Songs"><span>Songs</span></button>
+              <button type="button" class="m-nav-item" data-m-nav="Lossless Albums"><span>Albums</span></button>
+              <button type="button" class="m-nav-item" data-m-nav="Followed Artists"><span>Artists</span></button>
+              <button type="button" class="m-nav-item" data-m-nav="Playlists"><span>Playlists</span></button>
+
+              <div class="m-nav-group"><span>Pinned</span></div>
+              <button type="button" class="m-pin-item active" data-m-nav="Quiet Hours">
+                <div class="m-pin-art" style="background:linear-gradient(135deg,#a78bfa,#36dcc0);"></div>
+                <div class="m-pin-meta"><div class="m-pin-title">Quiet Hours</div><div class="m-pin-sub">Playlist</div></div>
+              </button>
+              <button type="button" class="m-pin-item" data-m-nav="Suite bergamasque">
+                <div class="m-pin-art" style="background:linear-gradient(135deg,#60a5fa,#2dd4bf);"></div>
+                <div class="m-pin-meta"><div class="m-pin-title">Suite bergamasque</div><div class="m-pin-sub">Album</div></div>
+              </button>
+              <button type="button" class="m-pin-item" data-m-nav="Obsidian Studio">
+                <div class="m-pin-art" style="background:linear-gradient(135deg,#f59e0b,#ec4899);"></div>
+                <div class="m-pin-meta"><div class="m-pin-title">Obsidian Studio</div><div class="m-pin-sub">Equalizer</div></div>
+              </button>
             </aside>
 
-            <div class="app-main">
-              <div data-preview-panel="workspace">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                  <div>
-                    <div style="font-size:0.78rem;color:var(--secondary);font-weight:600;">UNIFIED WORKSPACE • OBSIDIAN THEME (#090B10)</div>
-                    <h3 style="margin:0.2rem 0 0;font-size:1.35rem;">Lossless Local &amp; Streaming Queue</h3>
-                  </div>
-                  <span class="pill" style="margin:0;">Direct / WASAPI / CoreAudio / PipeWire</span>
-                </div>
-                <div class="grid-2" style="gap:0.85rem;">
-                  <div class="card" style="padding:1rem;background:var(--bg-secondary);">
-                    <div style="font-size:0.78rem;color:var(--primary);font-weight:600;margin-bottom:0.3rem;">AUDIO PIPELINE</div>
-                    <strong>24-bit / 96 kHz Resampling</strong>
-                    <p style="font-size:0.84rem;margin-top:0.25rem;">Gapless decoding, AutoEQ headphone compensation, and live FFT spectrum metering.</p>
-                  </div>
-                  <div class="card" style="padding:1rem;background:var(--bg-secondary);">
-                    <div style="font-size:0.78rem;color:var(--secondary);font-weight:600;margin-bottom:0.3rem;">LYRICS &amp; KARAOKE</div>
-                    <strong>TTML + Word-Synced LRC</strong>
-                    <p style="font-size:0.84rem;margin-top:0.25rem;">Romanized lines, background vocal cues, and smooth GPU blur backdrops.</p>
+            <!-- Center Sheet -->
+            <div class="m-sheet">
+              <div class="m-banner">
+                <div class="m-cover-lg" data-m-banner-art></div>
+                <div>
+                  <div class="m-sheet-kicker" data-m-kicker>Playlist</div>
+                  <div class="m-sheet-title" data-m-title>Quiet Hours</div>
+                  <div class="m-sheet-sub">BKiran27 · 5 lossless demo tracks · Click any track to audition</div>
+                  <div class="m-sheet-actions">
+                    <button type="button" class="m-play-pill" data-m-main-play></button>
+                    <button type="button" class="m-round-btn" data-m-shuffle title="Shuffle" aria-label="Shuffle">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    </button>
                   </div>
                 </div>
               </div>
 
-              <div data-preview-panel="eq" style="display:none;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;flex-wrap:wrap;gap:0.5rem;">
-                  <div>
-                    <div style="font-size:0.78rem;color:var(--primary);font-weight:600;">REAL-TIME DSP</div>
-                    <h3 style="margin:0.15rem 0 0;">10-Band Parametric Equalizer &amp; AutoEQ</h3>
-                  </div>
-                  <select data-eq-preset aria-label="EQ Preset" style="background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:0.4rem 0.7rem;font-size:0.84rem;">
-                    <option value="SWARA Studio">SWARA Studio</option>
-                    <option value="Flat">Flat</option>
-                    <option value="Bass Lift">Bass Lift</option>
-                    <option value="Vocal Clarity">Vocal Clarity</option>
-                  </select>
+              <div class="m-track-table">
+                <div class="m-track-head">
+                  <div>#</div><div>Title</div><div>Date added</div><div style="text-align:right;">Time</div>
                 </div>
-                <div class="eq-bars" aria-label="10-Band Equalizer Graph">
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">31</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">62</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">125</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">250</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">500</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">1k</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">2k</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">4k</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">8k</span></div>
-                  <div class="eq-col"><div class="eq-bar" data-eq-bar></div><span class="eq-label">16k</span></div>
-                </div>
-              </div>
-
-              <div data-preview-panel="lyrics" style="display:none;">
-                <div style="font-size:0.78rem;color:var(--secondary);font-weight:600;">MULTI-SOURCE LYRICS ENGINE</div>
-                <h3 style="margin:0.2rem 0 0.85rem;">Syllable Karaoke, Romanization &amp; Background Vocals</h3>
-                <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;flex-direction:column;gap:0.55rem;">
-                  <div style="color:var(--text-subtle);font-size:0.95rem;">Every frequency aligned in real time…</div>
-                  <div style="color:#FFFFFF;font-size:1.28rem;font-weight:700;"><span style="color:var(--primary);">SWARA</span> <span style="color:var(--secondary);">karaoke</span> syncs word by word</div>
-                  <div style="color:var(--text-muted);font-size:0.86rem;font-style:italic;">(romanized &amp; embedded LRC/TTML timing supported)</div>
-                </div>
+                <div data-m-tracks></div>
               </div>
             </div>
 
-            <aside class="app-queue">
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-subtle);margin-bottom:0.6rem;">Up Next in Queue</div>
-              <div style="padding:0.5rem;border-radius:8px;background:var(--primary-dim);margin-bottom:0.45rem;">
-                <div style="font-weight:600;">Obsidian Resonance</div>
-                <div style="font-size:0.76rem;color:var(--text-muted);">FLAC • 24bit / 96kHz</div>
+            <!-- Right Panel (Synced Lyrics / Queue) -->
+            <aside class="m-side-right">
+              <div class="m-panel-hdr">
+                <span data-m-right-title>Lyrics</span>
+                <span style="font-size:11px;color:var(--m-dim);">Synced</span>
               </div>
-              <div style="padding:0.45rem;color:var(--text-muted);">Midnight Harmonics • Apple Music</div>
-              <div style="padding:0.45rem;color:var(--text-muted);">Subsonic Echoes • Local Library</div>
-              <div style="padding:0.45rem;color:var(--text-muted);">Monsoon Rain • Jellyfin Server</div>
+              <div data-m-right-body style="display:flex;flex-direction:column;gap:8px;"></div>
             </aside>
           </div>
 
-          <div class="app-playerbar">
-            <div style="display:flex;align-items:center;gap:0.7rem;">
-              <img src="assets/swara-icon.svg" alt="" width="34" height="34" style="border-radius:8px;" />
-              <div>
-                <div style="font-size:0.88rem;font-weight:600;">Obsidian Resonance</div>
-                <div style="font-size:0.76rem;color:var(--text-muted);">SWARA Reference Engine • Gapless Active</div>
+          <!-- Bottom Playback Bar -->
+          <div class="m-playerbar">
+            <div class="m-now">
+              <div class="m-now-art" data-m-now-art></div>
+              <div class="m-pin-meta">
+                <div class="m-pin-title" data-m-now-title>Obsidian Prelude</div>
+                <div class="m-pin-sub" data-m-now-artist>SWARA Studio</div>
               </div>
             </div>
-            <div style="flex:1;max-width:340px;height:5px;border-radius:999px;background:var(--surface);overflow:hidden;">
-              <div style="width:62%;height:100%;background:linear-gradient(90deg, #A78BFA, #36DCC0);"></div>
+
+            <div class="m-transport">
+              <div class="m-transport-btns">
+                <button type="button" class="m-icon-btn" data-m-shuffle title="Shuffle" aria-label="Shuffle">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                </button>
+                <button type="button" class="m-icon-btn" data-m-prev title="Previous" aria-label="Previous">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="m-round-btn" style="background:var(--m-fg);color:var(--m-bg);border:none;width:32px;height:32px;" data-m-bar-play aria-label="Play or pause"></button>
+                <button type="button" class="m-icon-btn" data-m-next title="Next" aria-label="Next">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+                <button type="button" class="m-icon-btn" data-m-repeat title="Repeat" aria-label="Repeat">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                </button>
+              </div>
+              <div class="m-scrub-row">
+                <span data-m-cur>0:05</span>
+                <input type="range" class="m-range" min="0" max="192" value="5" data-m-scrub aria-label="Playback position" />
+                <span data-m-dur>3:12</span>
+              </div>
             </div>
-            <div style="font-size:0.78rem;font-family:var(--font-mono);color:var(--secondary);">WASAPI • EQ ON</div>
+
+            <div class="m-bar-right">
+              <button type="button" class="m-icon-btn" data-m-sessions-btn title="SWARA Sessions" aria-label="SWARA Sessions">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </button>
+              <button type="button" class="m-icon-btn active" data-m-lyrics-tab title="Synced Lyrics" aria-label="Lyrics">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </button>
+              <button type="button" class="m-icon-btn" data-m-queue-tab title="Queue" aria-label="Queue">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h14M3 18h10"/></svg>
+              </button>
+              <button type="button" class="m-icon-btn" data-m-mute title="Volume" aria-label="Mute">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <input type="range" class="m-range" style="max-width:74px;" min="0" max="1" step="0.02" value="0.72" data-m-vol aria-label="Volume" />
+
+              <div class="m-sessions-pop" data-m-sessions-pop>
+                <div style="font-size:11.5px;font-weight:600;padding:4px 8px;color:var(--muted-fg);">SWARA Sessions &amp; Devices</div>
+                <div class="scheme-option active"><span>This computer (WASAPI)</span><span style="color:var(--accent-2);font-size:11px;">Active</span></div>
+                <div class="scheme-option"><span>Living room Hi-Fi</span><span style="font-size:11px;color:var(--dim);">Cast</span></div>
+                <div class="scheme-option"><span>Start shared session…</span><span style="font-size:11px;color:var(--dim);">Room</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile/Tablet Carousel Fallback (<1280px) -->
+        <div class="mobile-gallery" aria-label="SWARA mobile preview">
+          <div class="gallery-track" data-gallery-track>
+            <div class="gallery-slide">
+              <div style="font-size:11.5px;color:var(--muted-fg);margin-bottom:6px;">WORKSTATION</div>
+              <strong style="font-size:17px;">3-Pane GPU Desktop Player</strong>
+              <p style="font-size:13.5px;color:var(--muted-fg);margin:8px 0 0;">Sidebar library navigation, blurred cover playlist banners, sortable tracks, and real-time queue management.</p>
+            </div>
+            <div class="gallery-slide">
+              <div style="font-size:11.5px;color:var(--muted-fg);margin-bottom:6px;">DSP &amp; SOUND</div>
+              <strong style="font-size:17px;">10-Band Parametric Equalizer</strong>
+              <p style="font-size:13.5px;color:var(--muted-fg);margin:8px 0 0;">Headphone AutoEQ presets, preamp trim, WASAPI / CoreAudio / PipeWire exclusive paths, and gapless playback.</p>
+            </div>
+            <div class="gallery-slide">
+              <div style="font-size:11.5px;color:var(--muted-fg);margin-bottom:6px;">LYRICS &amp; INTEGRATIONS</div>
+              <strong style="font-size:17px;">Word-Synced Karaoke &amp; Sessions</strong>
+              <p style="font-size:13.5px;color:var(--muted-fg);margin:8px 0 0;">TTML, LRC, romanized lines, shared SWARA Sessions, and Last.fm / ListenBrainz / Discord support.</p>
+            </div>
+          </div>
+          <div class="gallery-bar">
+            <button type="button" class="m-icon-btn" data-gallery-prev aria-label="Previous slide">‹</button>
+            <div class="gallery-dots">
+              <button type="button" class="gallery-dot active" data-gallery-dot aria-label="Slide 1"></button>
+              <button type="button" class="gallery-dot" data-gallery-dot aria-label="Slide 2"></button>
+              <button type="button" class="gallery-dot" data-gallery-dot aria-label="Slide 3"></button>
+            </div>
+            <button type="button" class="m-icon-btn" data-gallery-next aria-label="Next slide">›</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Six native experiences built inside one fast workstation.</h2>
-          <p>Zero Chromium bloat. Zero Electron memory overhead. Powered by GPUI hardware rendering across Windows, macOS, and Linux.</p>
+    <!-- 9 Music Providers Strip + "One app." -->
+    <section class="providers" aria-label="Supported music services">
+      <div class="page-col">
+        <div class="providers-row">
+          <div class="provider-item" style="--at:0">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.58 14.42a.62.62 0 0 1-.85.21c-2.34-1.43-5.28-1.75-8.75-.96a.62.62 0 1 1-.28-1.21c3.8-.87 7.06-.5 9.67 1.1.29.18.39.56.21.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.77-2.12-9.94-1.16a.78.78 0 1 1-.45-1.49c3.62-1.1 8.12-.57 11.2 1.32.36.23.48.71.26 1.07Zm.11-2.83c-3.21-1.91-8.52-2.08-11.58-1.15a.94.94 0 0 1-.55-1.79c3.52-1.07 9.38-.86 13.08 1.33a.94.94 0 0 1-.95 1.61Z"/></svg>
+            <span>Spotify</span>
+          </div>
+          <div class="provider-item" style="--at:1">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M16 7.5v7.1a2.1 2.1 0 1 1-1.5-2V9.3l-5 1.1v5.2a2.1 2.1 0 1 1-1.5-2V8.8l8-1.3Z" fill="var(--bg)"/></svg>
+            <span>Apple Music</span>
+          </div>
+          <div class="provider-item" style="--at:2">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6" fill="none" stroke="var(--bg)" stroke-width="1.3"/><path d="M10.4 9.1v5.8L15.4 12z" fill="var(--bg)"/></svg>
+            <span>YouTube Music</span>
+          </div>
+          <div class="provider-item" style="--at:3">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 6 4 8.5 6.5 11 9 8.5Zm5.5 0L9.5 8.5 12 11l2.5-2.5Zm5.5 0L15 8.5 17.5 11 20 8.5ZM12 11.5 9.5 14 12 16.5 14.5 14Z"/></svg>
+            <span>TIDAL</span>
+          </div>
+          <div class="provider-item" style="--at:4">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 14h2.5v4H4zm3.8-3h2.5v7H7.8zm3.8-4h2.5v11h-2.5zm3.8 2h2.5v9h-2.5zm3.6 3h2.5v6H19z"/></svg>
+            <span>Deezer</span>
+          </div>
+          <div class="provider-item" style="--at:5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4 4.5 18.5h15L12 4Z"/><path d="M12 11 9.5 16h5L12 11Z"/></svg>
+            <span>Jellyfin</span>
+          </div>
+          <div class="provider-item" style="--at:6">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 5h4.2l5 7-5 7H8.5l5-7-5-7Z"/></svg>
+            <span>Plex</span>
+          </div>
+          <div class="provider-item" style="--at:7">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="11" cy="12" rx="6" ry="4"/><path d="M18 9c1.3 1.7 1.3 4.3 0 6M20.5 7c2 2.9 2 7.1 0 10"/></svg>
+            <span>Subsonic</span>
+          </div>
+          <div class="provider-item" style="--at:8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11.5" cy="15.5" r="1.8"/><path d="M13.3 15.5v-5l3-.6"/></svg>
+            <span>Your files</span>
+          </div>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            </div>
-            <h3>Universal Music Integration</h3>
-            <p>Connect cloud streaming accounts, personal Jellyfin/Plex/Subsonic servers, and local FLAC collections under a consistent library UI.</p>
+        <h2 class="statement">One app.</h2>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="steps" class="download-section">
+      <div class="page-col">
+        <div class="section-head bar">
+          <h2>Download</h2>
+          <div class="os-tabs" role="tablist" aria-label="Operating system">
+            <button type="button" class="os-tab active" data-os-tab="windows" role="tab">Windows</button>
+            <button type="button" class="os-tab" data-os-tab="macos" role="tab">macOS</button>
+            <button type="button" class="os-tab" data-os-tab="linux" role="tab">Linux</button>
           </div>
-          <div class="card">
-            <div class="icon-box teal">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
+        </div>
+
+        <div class="dl-grid">
+          <div class="dl-main">
+            <div class="dl-os-badge" data-dl-badge></div>
+            <h3 data-dl-heading>SWARA for Windows</h3>
+            <p class="dl-meta" data-dl-meta>x64 · v0.53.0-beta.2</p>
+            <div class="dl-cta-row">
+              <a href="downloads/" class="dl-primary-btn" data-dl-primary>Download for Windows</a>
+              <a href="downloads/" class="dl-sec-link" data-dl-secondary>ARM64 installer</a>
             </div>
-            <h3>Parametric EQ &amp; AutoEQ</h3>
-            <p>10-band equalizer, preamp gain, headphone AutoEQ profile support, speed/pitch controls, and direct bit-perfect output paths.</p>
           </div>
-          <div class="card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-            </div>
-            <h3>Karaoke &amp; Synced Lyrics</h3>
-            <p>Synced LRC and TTML lyrics, word-by-word karaoke highlighting, romanized text, and multiple configurable lyrics sources.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box teal">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-            </div>
-            <h3>SWARA Sessions &amp; Scrobbling</h3>
-            <p>Host shared listening sessions with friends, display Discord Rich Presence, and scrobble to Last.fm, ListenBrainz, Libre.fm, and Maloja.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            </div>
-            <h3>First-Class CLI &amp; OS Controls</h3>
-            <p>Scriptable <code>swara</code> CLI with shell completions, Windows Taskbar ThumbBar &amp; SMTC, macOS Now Playing, and Linux MPRIS2.</p>
-          </div>
-          <div class="card">
-            <div class="icon-box teal">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h3>Privacy-Respecting &amp; Open</h3>
-            <p>Zero startup telemetry by default, encrypted local cache vault, direct provider connections, and full GPL-3.0-or-later source transparency.</p>
+
+          <div class="wire" data-dl-options>
+            <div class="wire-row"><span class="wire-row-label">Loading release assets…</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
+    <!-- Features 3x2 Hairline Wireframe Grid -->
+    <section id="about" class="features-section">
+      <div class="page-col">
         <div class="section-head">
-          <h2>Supported Music Services</h2>
-          <p>Every integration respects official authentication, platform terms, and DRM protections.</p>
+          <h2>Features</h2>
         </div>
-        <div class="grid-4">
-          <div class="provider-badge"><strong>Spotify</strong><span>OAuth + Spotify Connect (Premium required)</span></div>
-          <div class="provider-badge"><strong>Apple Music</strong><span>Official account + Widevine playback</span></div>
-          <div class="provider-badge"><strong>YouTube Music</strong><span>Official sign-in + Google Cast</span></div>
-          <div class="provider-badge"><strong>TIDAL</strong><span>Device auth &amp; high-res streams</span></div>
-          <div class="provider-badge"><strong>Deezer</strong><span>Account integration &amp; short links</span></div>
-          <div class="provider-badge"><strong>SoundCloud</strong><span>Catalog search &amp; stream playback</span></div>
-          <div class="provider-badge"><strong>Jellyfin &amp; Plex</strong><span>Self-hosted servers + remote control</span></div>
-          <div class="provider-badge"><strong>Subsonic &amp; Local</strong><span>OpenSubsonic, FLAC, MP3, Opus, M3U</span></div>
+
+        <div class="wire features-wire">
+          <article class="feat-cell">
+            <div class="feat-kicker">Sound</div>
+            <ul class="feat-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Parametric equalizer</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>AutoEQ headphone profiles</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M12 6h.01"/></svg>Bit-perfect audio output</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 6v12M22 12h-2"/></svg>Hi-res &amp; lossless decoding</li>
+            </ul>
+          </article>
+
+          <article class="feat-cell">
+            <div class="feat-kicker">Lyrics</div>
+            <ul class="feat-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 4 4-9 9-4-4 9-9Z"/><path d="M7 15 3 21"/></svg>Word-synced karaoke</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Background vocal cues</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Romanized lyrics support</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Local LRC &amp; TTML files</li>
+            </ul>
+          </article>
+
+          <article class="feat-cell">
+            <div class="feat-kicker">Together</div>
+            <ul class="feat-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>SWARA Sessions</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c2.5-1 5.5-1 8 .5M7.5 11.5c3-1 6.5-1 9.5.5"/></svg>Spotify Jams integration</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 17v2M18 17v2"/></svg>Spotify Connect remote</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16.1A5 5 0 0 1 5.9 20M2 12.05A9 9 0 0 1 9.95 20M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>Cast to TVs &amp; speakers</li>
+            </ul>
+          </article>
+
+          <article class="feat-cell">
+            <div class="feat-kicker">Library</div>
+            <ul class="feat-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>Encrypted cache &amp; downloads</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 2 20 20M16.5 16.5A5 5 0 0 1 7 15a5 5 0 0 1 1.5-3.5M12 4a8 8 0 0 1 8 8"/></svg>Offline library mode</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6H9l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Z"/></svg>Fast local folder scanner</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>Built-in tag editor &amp; M3U</li>
+            </ul>
+          </article>
+
+          <article class="feat-cell">
+            <div class="feat-kicker">Integrations</div>
+            <ul class="feat-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5c3-1 6-1 9 0l2 9c-3 1.5-9 1.5-13 0l2-9Z"/></svg>Discord Rich Presence</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 15a4 4 0 1 1 3-6.6L14 14a4 4 0 1 0 3-6.6"/></svg>Last.fm &amp; Libre.fm scrobbling</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h4l3-7 4 14 3-7h2"/></svg>ListenBrainz &amp; Maloja</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 3 2-3 2M13 14h3"/></svg>Full OS media keys &amp; MPRIS2</li>
+            </ul>
+          </article>
+
+          <article class="feat-cell">
+            <div class="feat-kicker">Make it yours</div>
+            <ul class="feat-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/></svg>18+ adaptive &amp; custom themes</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Custom interface typography</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Acrylic blur &amp; glass surfaces</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Scriptable <code>swara</code> CLI</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="container">
+    <!-- Project Hub & 21-Language Fluent Localization Table -->
+    <section id="community" class="community-section">
+      <div class="page-col">
         <div class="section-head">
-          <h2>System Requirements &amp; Quick Install</h2>
-          <p>Engineered for Windows 11 first, with native builds for macOS and Linux.</p>
+          <h2>Built in Rust &amp; localized worldwide</h2>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Windows 11 / 10 (Primary)</h3>
-            <p style="margin-bottom:0.8rem;">x64 or ARM64 with DirectX 11/12 GPU drivers and WASAPI audio. Install via <code>SWARA-Setup.exe</code> or run portable binaries.</p>
-            <a href="downloads/" class="btn btn-secondary btn-sm">Windows Downloads</a>
-          </div>
-          <div class="card">
-            <h3>macOS 11+</h3>
-            <p style="margin-bottom:0.8rem;">Universal binary supporting Apple Silicon (M-series) and Intel Macs with Metal shader rendering and CoreAudio output.</p>
-            <a href="downloads/" class="btn btn-secondary btn-sm">macOS Downloads</a>
-          </div>
-          <div class="card">
-            <h3>Linux</h3>
-            <p style="margin-bottom:0.8rem;">Wayland &amp; X11 (Vulkan), PipeWire / PulseAudio / ALSA. Packaged for AppImage, Flatpak, AUR (<code>swara-bin</code>), and Nix.</p>
-            <a href="downloads/" class="btn btn-secondary btn-sm">Linux Downloads</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Frequently Asked Questions</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-btn">How are SWARA downloads verified and hosted?<span>+</span></button>
-            <div class="faq-body">All installers and binaries are compiled directly on GitHub Actions from public source in <code>BKiran27/SWARA</code>, published to GitHub Releases, and paired with <code>SHA256SUMS</code> checksums.</div>
+        <div class="wire community-wire">
+          <div class="talk-pane">
+            <div class="talk-block">
+              <div class="talk-kicker">Open Source</div>
+              <div class="chip-row">
+                <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="pill-btn pill-btn-primary" style="height:36px;padding:0 16px;font-size:13px;">GitHub Repository</a>
+                <a href="downloads/" class="pill-btn pill-btn-secondary" style="height:36px;padding:0 16px;font-size:13px;">Download Portal</a>
+              </div>
+            </div>
+
+            <div class="talk-block">
+              <div class="talk-kicker">Project</div>
+              <div class="talk-links">
+                <a href="https://github.com/BKiran27/SWARA/issues" target="_blank" rel="noopener">Issues</a>
+                <a href="https://github.com/BKiran27/SWARA/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+                <a href="changelog/">Changelog</a>
+                <a href="docs/">Docs</a>
+              </div>
+            </div>
+
+            <div class="cli-showcase" aria-label="SWARA CLI quick commands">
+              <div style="color:#9ca3af;font-size:11.5px;margin-bottom:10px;"># Control SWARA from PowerShell or your terminal</div>
+              <div class="cli-line"><span class="cli-prompt">$</span><span>swara current --json</span></div>
+              <div class="cli-dim">{"title":"Obsidian Prelude","quality":"24-bit / 96 kHz","playing":true}</div>
+              <div class="cli-line" style="margin-top:8px;"><span class="cli-prompt">$</span><span>swara search "synthwave" --limit 5</span></div>
+              <div class="cli-line" style="margin-top:6px;"><span class="cli-prompt">$</span><span>swara eq preset "SWARA Studio"</span></div>
+              <div class="cli-line" style="margin-top:6px;"><span class="cli-prompt">$</span><span>swara completions powershell</span></div>
+            </div>
+
+            <div class="talk-block" style="border-bottom:none;">
+              <div class="talk-kicker">Architecture &amp; Runtime</div>
+              <ul class="feat-list" style="gap:10px;font-size:13px;">
+                <li><strong style="color:var(--fg);">Workspace:</strong> 34 Rust crates + GPUI GPU UI</li>
+                <li><strong style="color:var(--fg);">Audio Backends:</strong> WASAPI · CoreAudio · PipeWire</li>
+                <li><strong style="color:var(--fg);">Codecs:</strong> FLAC · ALAC · WAV · AAC · Opus · MP3</li>
+                <li><strong style="color:var(--fg);">Security:</strong> Local SQLite + OS keychain (<code>vault.key</code>)</li>
+                <li><strong style="color:var(--fg);">License:</strong> GNU GPL-3.0-or-later</li>
+              </ul>
+            </div>
           </div>
-          <div class="faq-item">
-            <button class="faq-btn">Does SWARA require a separate SWARA account or send telemetry?<span>+</span></button>
-            <div class="faq-body">No. SWARA stores your settings, encrypted cache keys, and provider sign-ins locally on your computer and does not send startup telemetry by default.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-btn">Do streaming services require active accounts or subscriptions?<span>+</span></button>
-            <div class="faq-body">Yes. SWARA uses official authentication flows and never bypasses DRM or subscription rules. Features like Apple Music or Spotify Connect depend on your valid account with each provider.</div>
+
+          <div class="langs-pane">
+            <div class="langs-hdr">
+              <h3>Translations</h3>
+              <p>1,684 Fluent strings · 21 languages · verified against <code>assets/i18n/</code></p>
+            </div>
+            <div class="lang-list">
+              <div class="lang-row"><span class="lang-name">English</span><span class="lang-code">en-US</span><span class="lang-bar"><i style="width:100%"></i></span><span class="lang-pct">100%</span></div>
+              <div class="lang-row"><span class="lang-name">한국어</span><span class="lang-code">ko</span><span class="lang-bar"><i style="width:99%"></i></span><span class="lang-pct">99%</span></div>
+              <div class="lang-row"><span class="lang-name">Bahasa Indonesia</span><span class="lang-code">id</span><span class="lang-bar"><i style="width:95%"></i></span><span class="lang-pct">95%</span></div>
+              <div class="lang-row"><span class="lang-name">繁體中文</span><span class="lang-code">zh-TW</span><span class="lang-bar"><i style="width:95%"></i></span><span class="lang-pct">95%</span></div>
+              <div class="lang-row"><span class="lang-name">Čeština</span><span class="lang-code">cs</span><span class="lang-bar"><i style="width:90%"></i></span><span class="lang-pct">90%</span></div>
+              <div class="lang-row"><span class="lang-name">فارسی</span><span class="lang-code">fa</span><span class="lang-bar"><i style="width:90%"></i></span><span class="lang-pct">90%</span></div>
+              <div class="lang-row"><span class="lang-name">Español</span><span class="lang-code">es</span><span class="lang-bar"><i style="width:88%"></i></span><span class="lang-pct">88%</span></div>
+              <div class="lang-row"><span class="lang-name">Русский</span><span class="lang-code">ru</span><span class="lang-bar"><i style="width:88%"></i></span><span class="lang-pct">88%</span></div>
+              <div class="lang-row"><span class="lang-name">Deutsch</span><span class="lang-code">de</span><span class="lang-bar"><i style="width:86%"></i></span><span class="lang-pct">86%</span></div>
+              <div class="lang-row"><span class="lang-name">Català</span><span class="lang-code">ca</span><span class="lang-bar"><i style="width:86%"></i></span><span class="lang-pct">86%</span></div>
+              <div class="lang-row"><span class="lang-name">Українська</span><span class="lang-code">uk</span><span class="lang-bar"><i style="width:85%"></i></span><span class="lang-pct">85%</span></div>
+              <div class="lang-row"><span class="lang-name">Français</span><span class="lang-code">fr</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Italiano</span><span class="lang-code">it</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">日本語</span><span class="lang-code">ja</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Polski</span><span class="lang-code">pl</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Português (Brasil)</span><span class="lang-code">pt-BR</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Português (Portugal)</span><span class="lang-code">pt-PT</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">简体中文</span><span class="lang-code">zh-CN</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Türkçe</span><span class="lang-code">tr</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Shqip</span><span class="lang-code">sq</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+              <div class="lang-row"><span class="lang-name">Tiếng Việt</span><span class="lang-code">vi</span><span class="lang-bar"><i style="width:84%"></i></span><span class="lang-pct">84%</span></div>
+            </div>
+            <a href="https://github.com/BKiran27/SWARA/tree/main/assets/i18n" target="_blank" rel="noopener" class="lang-footer">Improve or add a language on GitHub ›</a>
           </div>
         </div>
       </div>
@@ -293,48 +509,50 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a href="./" class="brand" style="margin-bottom:0.75rem;">
+    <div class="page-col">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a href="#top" class="brand">
             <img src="assets/swara-icon.svg" alt="SWARA" />
             <span>SWARA</span>
           </a>
-          <p style="color:var(--text-muted);font-size:0.9rem;max-width:300px;margin:0;">Every Sound. One Universe. Open-source native desktop music workstation licensed under GPL-3.0-or-later.</p>
+          <p>Every Sound. One Universe. A native, familiar music streaming client maintained by Basavakiran.</p>
         </div>
-        <div class="footer-col">
-          <h4>Product</h4>
-          <ul>
-            <li><a href="features/">Features</a></li>
-            <li><a href="downloads/">Download Portal</a></li>
-            <li><a href="screenshots/">Screenshots</a></li>
-            <li><a href="changelog/">Changelog</a></li>
-            <li><a href="faq/">FAQ</a></li>
-            <li><a href="about/">About SWARA</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Documentation</h4>
-          <ul>
-            <li><a href="docs/">Documentation Hub</a></li>
-            <li><a href="https://github.com/BKiran27/SWARA/blob/main/docs/WINDOWS_SETUP.md" target="_blank" rel="noopener">Windows Setup</a></li>
-            <li><a href="https://github.com/BKiran27/SWARA/blob/main/crates/cli/README.md" target="_blank" rel="noopener">CLI Reference</a></li>
-            <li><a href="https://github.com/BKiran27/SWARA/issues" target="_blank" rel="noopener">Report an Issue</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal &amp; Source</h4>
-          <ul>
-            <li><a href="privacy/">Privacy Policy</a></li>
-            <li><a href="licenses/">Licenses &amp; Attribution</a></li>
-            <li><a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener">GitHub Repository</a></li>
-            <li><a href="https://github.com/BKiran27/SWARA/blob/main/COPYING" target="_blank" rel="noopener">GPL-3.0 License</a></li>
-          </ul>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Site</h4>
+            <a href="#steps">Install</a>
+            <a href="features/">Features</a>
+            <a href="themes/">Themes</a>
+            <a href="docs/">Docs</a>
+            <a href="faq/">FAQ</a>
+          </div>
+          <div class="footer-col">
+            <h4>Project</h4>
+            <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener">GitHub</a>
+            <a href="changelog/">Changelog</a>
+            <a href="https://github.com/BKiran27/SWARA/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+            <a href="downloads/">Downloads</a>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="screenshots/">UI Preview</a>
+            <a href="about/">About</a>
+            <a href="https://github.com/BKiran27/SWARA/issues" target="_blank" rel="noopener">Issues</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="licenses/">License (GPL-3.0)</a>
+            <a href="privacy/">Privacy</a>
+            <a href="https://github.com/BKiran27/SWARA/blob/main/NOTICE" target="_blank" rel="noopener">Attribution &amp; Notice</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>Copyright © 2026 Basavakiran (BKiran27) • Hosted via GitHub Pages &amp; Releases.</span>
-        <span>GPL-3.0-or-later • <a href="licenses/" style="color:var(--primary);">Attribution &amp; Notices</a></span>
+
+      <div class="footer-legal">
+        <p>SWARA is free software under the GNU General Public License, version 3 or later. It is an unofficial desktop client and is not affiliated with, endorsed by, or sponsored by Spotify AB, Apple Inc., Google LLC, TIDAL, or Deezer.</p>
+        <p>Interactive audio playback in the browser preview synthesizes public-domain musical tones locally via the Web Audio API with zero copyrighted media or background tracking.</p>
       </div>
     </div>
   </footer>

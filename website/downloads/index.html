@@ -1,93 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scheme="adaptive">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download SWARA — Windows, macOS &amp; Linux</title>
-  <meta name="description" content="One-click official SWARA downloads for Windows 11/10 (x64 & ARM64), macOS, and Linux from GitHub Releases." />
+  <title>Downloads — SWARA</title>
+  <meta name="description" content="Official SWARA installers, portable executables, DMG, AppImage, Flatpak, and SHA-256 verification from GitHub Releases." />
   <link rel="icon" href="../assets/favicon.ico" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="slot" aria-hidden="true"></div>
+
   <header class="site-header">
-    <div class="container nav-inner">
-      <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
-      <nav class="nav-links" data-nav-links>
-        <a href="../features/">Features</a>
-        <a href="../screenshots/">Screenshots</a>
-        <a href="./" class="active">Downloads</a>
-        <a href="../docs/">Docs</a>
-        <a href="../faq/">FAQ</a>
-        <a href="../about/">About</a>
-      </nav>
-      <div class="nav-actions">
-        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>
-        <a href="./" class="btn btn-primary btn-sm">Download</a>
-        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <div class="page-col nav-inner">
+      <div class="nav-left">
+        <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="../#steps">Install</a>
+          <a href="../#about">Features</a>
+          <a href="./" class="active">Downloads</a>
+          <a href="../docs/">Docs</a>
+          <a href="../themes/">Themes <span class="badge-new">New</span></a>
+          <a href="../faq/">FAQ</a>
+          <a href="../changelog/">Changelog</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <button type="button" class="ctrl-btn scheme-toggle" data-scheme-toggle aria-label="Colour scheme" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <div class="scheme-popover" data-scheme-popover role="listbox" aria-label="Theme selection"></div>
+        <a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener" class="ctrl-btn gh-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span><span class="sep"></span><span class="count" data-gh-stars>★</span>
+        </a>
+        <a href="https://github.com/BKiran27/SWARA/releases" target="_blank" rel="noopener" class="ctrl-btn cta-sm">GitHub Releases</a>
+        <button type="button" class="nav-toggle" data-nav-toggle aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <span class="pill pill-teal">1-Click Official Installer &amp; Portable Builds</span>
-        <h1>Download SWARA</h1>
-        <p>Fast, clean installers hosted directly on GitHub Releases with SHA-256 verification.</p>
-      </div>
+  <div class="mobile-scrim" data-mobile-scrim></div>
+  <nav class="mobile-menu" data-mobile-menu aria-label="Mobile navigation">
+    <a href="../">Home</a><a href="../#about">Features</a><a href="./">Downloads</a><a href="../docs/">Docs</a><a href="../themes/">Themes</a><a href="../faq/">FAQ</a><a href="../changelog/">Changelog</a>
+  </nav>
+
+  <main class="page-col" style="padding-bottom:72px;">
+    <section class="sub-hero">
+      <div class="sub-kicker">Installers &amp; Checksums</div>
+      <h1>Download SWARA</h1>
+      <p>Every binary below is built in GitHub Actions and published directly on GitHub Releases with embedded SHA-256 digests.</p>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div data-downloads-root>
-          <div class="card"><p>Checking latest SWARA release on GitHub…</p></div>
-        </div>
+    <section data-downloads-root>
+      <div class="wire"><div class="wire-row"><span class="wire-row-label">Querying live release assets from github.com/BKiran27/SWARA…</span></div></div>
+    </section>
 
-        <div class="section-head" style="margin-top:2.5rem;margin-bottom:1.25rem;">
-          <h2>Quick Setup in 3 Easy Steps</h2>
+    <section style="margin-top:44px;">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:600;">Verify File Integrity</h3>
+      <div class="wire">
+        <div class="wire-row">
+          <span class="wire-row-label">Windows PowerShell</span>
+          <span class="wire-cmd">
+            <code>Get-FileHash .\SWARA-Setup.exe -Algorithm SHA256</code>
+            <button type="button" class="icon-circle" style="width:24px;height:24px;border:none;" data-copy="Get-FileHash .\SWARA-Setup.exe -Algorithm SHA256" aria-label="Copy command">⧉</button>
+          </span>
         </div>
-        <div class="grid-3" style="margin-bottom:2rem;">
-          <div class="card">
-            <span class="pill">Step 1</span>
-            <h3>Download for Your OS</h3>
-            <p>Click the recommended download button above (for Windows 11 / 10 x64, choose <code>SWARA-Setup.exe</code>).</p>
-          </div>
-          <div class="card">
-            <span class="pill">Step 2</span>
-            <h3>Install or Launch Portable</h3>
-            <p>Run <code>SWARA-Setup.exe</code> for Start Menu shortcuts &amp; file associations, or launch the portable <code>.exe</code> anywhere.</p>
-          </div>
-          <div class="card">
-            <span class="pill pill-teal">Step 3</span>
-            <h3>Connect Music or Folders</h3>
-            <p>Sign into Spotify, Apple Music, YouTube Music, TIDAL, Jellyfin, Plex, Subsonic, or add your local music folders.</p>
-          </div>
+        <div class="wire-row">
+          <span class="wire-row-label">macOS &amp; Linux</span>
+          <span class="wire-cmd">
+            <code>sha256sum -c SHA256SUMS --ignore-missing</code>
+            <button type="button" class="icon-circle" style="width:24px;height:24px;border:none;" data-copy="sha256sum -c SHA256SUMS --ignore-missing" aria-label="Copy command">⧉</button>
+          </span>
         </div>
-
-        <details class="card">
-          <summary style="cursor:pointer;font-weight:600;">Verify File Integrity (SHA-256 Checksum Commands)</summary>
-          <div class="grid-2" style="margin-top:1rem;">
-            <div>
-              <p style="margin-bottom:0.5rem;">Windows PowerShell:</p>
-              <pre><code>Get-FileHash .\SWARA-Setup.exe -Algorithm SHA256</code></pre>
-            </div>
-            <div>
-              <p style="margin-bottom:0.5rem;">macOS &amp; Linux Terminal:</p>
-              <pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top:none;padding-top:0;">
-        <span>SWARA — Every Sound. One Universe.</span>
-        <span><a href="../faq/">FAQ</a> · <a href="../privacy/">Privacy</a> · <a href="../licenses/">Licenses</a> · <a href="../docs/">Docs</a></span>
+    <div class="page-col">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a href="../" class="brand"><img src="../assets/swara-icon.svg" alt="SWARA" /><span>SWARA</span></a>
+          <p>Every Sound. One Universe. Built in Rust and GPUI.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col"><h4>Site</h4><a href="../">Home</a><a href="../themes/">Themes</a><a href="../docs/">Docs</a><a href="../faq/">FAQ</a></div>
+          <div class="footer-col"><h4>Project</h4><a href="https://github.com/BKiran27/SWARA" target="_blank" rel="noopener">GitHub</a><a href="../changelog/">Changelog</a><a href="../about/">About</a></div>
+          <div class="footer-col"><h4>Legal</h4><a href="../licenses/">License (GPL-3.0)</a><a href="../privacy/">Privacy</a></div>
+        </div>
       </div>
     </div>
   </footer>
